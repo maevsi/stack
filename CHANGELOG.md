@@ -1,3 +1,9 @@
+## [22.2.9](https://github.com/maevsi/stack/compare/22.2.8...22.2.9) (2026-11-28)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype:17.67.0 docker digest to bb9f4a9 ([a4b882c](https://github.com/maevsi/stack/commit/a4b882c37a479219ad82990290d7d7d3046242e6))
+
 ## [22.2.8](https://github.com/maevsi/stack/compare/22.2.7...22.2.8) (2026-11-28)
 
 ### Bug Fixes
