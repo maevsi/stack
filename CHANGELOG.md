@@ -1,3 +1,9 @@
+## [22.2.11](https://github.com/maevsi/stack/compare/22.2.10...22.2.11) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([4353d40](https://github.com/maevsi/stack/commit/4353d408772d2b449b92cce78ab5901c3ab4b820))
+
 ## [22.2.10](https://github.com/maevsi/stack/compare/22.2.9...22.2.10) (2026-11-29)
 
 ### Bug Fixes
