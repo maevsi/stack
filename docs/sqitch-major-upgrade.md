@@ -42,10 +42,11 @@ psql_vibetype() {
 1. Stop every service that reads or writes the database, so nothing changes while the data moves:
 
    ```sh
-   sudo docker service scale vibetype_vibetype=0 vibetype_postgraphile=0 vibetype_reccoom=0 vibetype_reccoom-consumer=0 vibetype_grafana=0 vibetype_debezium=0
+   sudo docker service scale vibetype_vibetype=0 vibetype_postgraphile=0 vibetype_reccoom=0 vibetype_reccoom-consumer=0 vibetype_grafana=0 vibetype_debezium=0 vibetype_zammad-nginx=0 vibetype_zammad-railsserver=0 vibetype_zammad-scheduler=0 vibetype_zammad-websocket=0
    ```
 
    Skip the services of profiles that are not deployed.
+   `grafana` and `zammad` keep their databases in the same cluster, which a switch of the PostgreSQL major in step 3 moves too.
 
 2. Take a full backup and keep it outside the container until the upgrade is verified:
 
@@ -54,11 +55,14 @@ psql_vibetype() {
      sh -c 'pg_dump -Fc -U "$(cat /run/secrets/postgres-user)" "$(cat /run/secrets/postgres-db)"' > vibetype-before-upgrade.dump
    ```
 
-   When the release moves to a new PostgreSQL major, also keep the roles, which a database dump leaves out:
+   When the release moves to a new PostgreSQL major, the new major starts with an empty cluster, so instead dump every database of the cluster, including those of `grafana` and `zammad`, and the roles, which a database dump leaves out:
 
    ```sh
-   sudo docker exec "$(sudo docker ps -q -f name=vibetype_postgres.1)" \
-     sh -c 'pg_dumpall --roles-only -U "$(cat /run/secrets/postgres-user)"' > vibetype-roles-before-upgrade.sql
+   C=$(sudo docker ps -q -f name=vibetype_postgres.1)
+   sudo docker exec "$C" sh -c 'pg_dumpall --globals-only -U "$(cat /run/secrets/postgres-user)"' > postgres-globals.sql
+   for db in $(sudo docker exec "$C" sh -c 'psql -U "$(cat /run/secrets/postgres-user)" -d postgres -Atc "SELECT datname FROM pg_database WHERE NOT datistemplate AND datname <> '\''postgres'\''"'); do
+     sudo docker exec "$C" sh -c "pg_dump -Fc -U \"\$(cat /run/secrets/postgres-user)\" $db" > "postgres-$db.dump"
+   done
    ```
 
 3. Only when the release moves to a new PostgreSQL major, like 18 to 19 for stack 23, switch the database to it.
@@ -71,17 +75,21 @@ psql_vibetype() {
    dargstack deploy -e production --major --services postgres
    ```
 
-   Once the new database answers, restore the roles, where only the superuser is reported as existing already, and then the data:
+   Once the new database answers, restore the roles, where only the superuser is reported as existing already, and then every database, where the one the image created on start is restored into and the others are created:
 
    ```sh
-   sudo docker exec -i "$(sudo docker ps -q -f name=vibetype_postgres.1)" \
-     sh -c 'psql -q -U "$(cat /run/secrets/postgres-user)" -d "$(cat /run/secrets/postgres-db)"' < vibetype-roles-before-upgrade.sql
-   sudo docker exec -i "$(sudo docker ps -q -f name=vibetype_postgres.1)" \
-     sh -c 'pg_restore --exit-on-error -U "$(cat /run/secrets/postgres-user)" -d "$(cat /run/secrets/postgres-db)"' < vibetype-before-upgrade.dump
+   C=$(sudo docker ps -q -f name=vibetype_postgres.1)
+   sudo docker exec -i "$C" sh -c 'psql -q -U "$(cat /run/secrets/postgres-user)" -d postgres' < postgres-globals.sql
+   main=$(sudo docker exec "$C" cat /run/secrets/postgres-db)
+   for f in postgres-*.dump; do
+     db=${f#postgres-}; db=${db%.dump}
+     if [ "$db" = "$main" ]; then target="-d $db"; else target="--create -d postgres"; fi
+     sudo docker exec -i "$C" sh -c "pg_restore --exit-on-error -U \"\$(cat /run/secrets/postgres-user)\" $target" < "$f" && echo "restored $db"
+   done
    ```
 
    With the `recommendation` profile deployed, `reccoom-postgres` runs on the same image and moves to the new major the same way.
-   Repeat the backups of step 2 and the commands above for it, with `vibetype_reccoom-postgres` in place of `vibetype_postgres`, `vibetype_reccoom-postgres-data` in place of `vibetype_postgres-data`, `--services reccoom-postgres` in place of `--services postgres`, and file names of their own, like `reccoom-before-upgrade.dump`.
+   Repeat the cluster dump of step 2 and the commands above for it, with `vibetype_reccoom-postgres` in place of `vibetype_postgres`, `vibetype_reccoom-postgres-data` in place of `vibetype_postgres-data`, `--services reccoom-postgres` in place of `--services postgres`, and `reccoom-` in place of the `postgres-` file name prefix.
 
    The steps below then run on the new major, while the old directories stay as they were for a rollback.
 
