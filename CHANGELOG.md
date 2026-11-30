@@ -1,3 +1,10 @@
+## [23.0.0-beta.5](https://github.com/maevsi/stack/compare/23.0.0-beta.4...23.0.0-beta.5) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([4353d40](https://github.com/maevsi/stack/commit/4353d408772d2b449b92cce78ab5901c3ab4b820))
+* **deps:** update maevsi images ([41059f7](https://github.com/maevsi/stack/commit/41059f7a63523c638a3393f4d111c0557a4a5b4b))
+
 ## [23.0.0-beta.4](https://github.com/maevsi/stack/compare/23.0.0-beta.3...23.0.0-beta.4) (2026-11-30)
 
 ### ⚠ BREAKING CHANGES
