@@ -3,11 +3,13 @@
 # usage: sqitch-major-upgrade-rehearse.sh <old sqitch tag> <new sqitch tag> [data]
 # The data is a whole database dump, either a postgres-backup `.sql.gz` or a `pg_dump -Fc` file, or plain SQL that inserts rows into the old schema.
 # Without it the database stays empty.
+# `POSTGRES_IMAGE` names the database image to rehearse on, so a new PostgreSQL major can be rehearsed before the stack pins it.
 set -eu
 
 OLD="$1"
 NEW="$2"
 DATA="${3:-}"
+POSTGRES_IMAGE="${POSTGRES_IMAGE:-ghcr.io/maevsi/postgres:1.0.0}"
 NAME="sqitch-major-upgrade-rehearse"
 THIS=$(dirname "$(readlink -f "$0")")
 SECRETS=$(mktemp -d)
@@ -44,7 +46,7 @@ EOF
 }
 
 docker network create "$NAME" > /dev/null
-docker run -d --name "$NAME" --network "$NAME" -e POSTGRES_DB=vibetype -e POSTGRES_PASSWORD=postgres ghcr.io/maevsi/postgres:1.0.0 > /dev/null
+docker run -d --name "$NAME" --network "$NAME" -e POSTGRES_DB=vibetype -e POSTGRES_PASSWORD=postgres "$POSTGRES_IMAGE" > /dev/null
 # the image's init phase runs a temporary server on the socket only, so tcp answers once the real one is up
 # A failing `docker exec` looks like a server that is not up yet, so give up after two minutes and show its error.
 WAITED=0
