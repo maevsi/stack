@@ -23,16 +23,42 @@ services:
           - node.labels.vibetype.storage == true
       update_config:
         order: stop-first
-    environment:
-      POSTGRES_DB_FILE: /run/secrets/postgres-backup-db
-      POSTGRES_HOST: postgres
-      POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
-      POSTGRES_USER_FILE: /run/secrets/postgres-user
+    entrypoint:
+      - sh
+      - -c
+      - |
+        # Dumps daily at midnight with the database's own image, so pg_dump always matches the server's major, and keeps the last day, 7 daily, 4 weekly and 6 monthly dumps.
+        db=$$(cat /run/secrets/postgres-backup-db)
+        export PGHOST=postgres PGDATABASE="$$db" PGUSER="$$(cat /run/secrets/postgres-user)" PGPASSWORD="$$(cat /run/secrets/postgres-password)"
+        mkdir -p /backups/last /backups/daily /backups/weekly /backups/monthly
+        cd /backups
+        touch /tmp/started
+        while :; do
+          sleep $$((86400 - $$(date +%s) % 86400))
+          file="$$db-$$(date +%Y%m%d-%H%M%S).sql.gz"
+          if pg_dump -Z1 -f "last/$$file.tmp"; then
+            mv "last/$$file.tmp" "last/$$file"
+            ln -sf "$$file" "last/$$db-latest.sql.gz"
+            ln -f "last/$$file" "daily/$$db-$$(date +%Y%m%d).sql.gz"
+            ln -f "last/$$file" "weekly/$$db-$$(date +%G%V).sql.gz"
+            ln -f "last/$$file" "monthly/$$db-$$(date +%Y%m).sql.gz"
+            find last -name "$$db-2*.sql.gz" -mmin +1440 -delete
+            find daily -name "$$db-*.sql.gz" -mtime +7 -delete
+            find weekly -name "$$db-*.sql.gz" -mtime +29 -delete
+            find monthly -name "$$db-*.sql.gz" -mtime +187 -delete
+            echo "backed up to $$file"
+          else
+            rm -f "last/$$file.tmp"
+            echo "backup failed" >&2
+          fi
+        done
     healthcheck:
-      # The image probes only every 5m, and swarm does not count the task as running before its first passing probe.
+      # Unhealthy once a day passes without a new dump, which a failing pg_dump leaves behind.
+      test: ["CMD-SHELL", "find /backups/last /tmp/started -maxdepth 1 -mmin -1500 | grep -q ."]
+      interval: 5m
       start_interval: 5s
       start_period: 1m
-    image: prodrigestivill/postgres-backup-local:18-alpine@sha256:5519b121b9f3058dc6f116927f8131a6f67951542dbf2cdacfd193f42daaa7a3
+    image: ghcr.io/maevsi/postgres:2.0.0@sha256:cae304910977d1137c6ee5d4c3719053273b5844d8ee8af251b5beb5799e6844
     logging:
       driver: json-file
       options:
@@ -43,7 +69,6 @@ services:
       - postgres-password
       - postgres-user
     volumes:
-      - postgres-data:/var/lib/postgresql/
       - postgres-backup-data:/backups/
 volumes:
   postgres-backup-data:

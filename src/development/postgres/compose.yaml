@@ -61,7 +61,7 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-    image: postgis/postgis:18-3.7-alpine@sha256:29683424ed4fc0709c12d3f5057caaff59df154a5a7d51c57be20e4775e4500b
+    image: ghcr.io/maevsi/postgres:2.0.0@sha256:cae304910977d1137c6ee5d4c3719053273b5844d8ee8af251b5beb5799e6844
     ports: # dargstack:dev-only
       - 5432:5432 # dargstack:dev-only
     secrets:
@@ -80,11 +80,6 @@ volumes:
     # The database's data.
     {}
 x-dargstack:
-  platform:
-    darwin:
-      services:
-        postgres:
-          image: imresamu/postgis:18-3.6-alpine@sha256:27863f81e95b9e59e0c1d02c90196aa13c0a3f7cea5de63536bc378491ca89e7
   secrets:
     postgres-db:
       type: wordlist_word
