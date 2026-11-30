@@ -42,10 +42,11 @@ psql_vibetype() {
 1. Stop every service that reads or writes the database, so nothing changes while the data moves:
 
    ```sh
-   sudo docker service scale vibetype_vibetype=0 vibetype_postgraphile=0 vibetype_reccoom=0 vibetype_reccoom-consumer=0 vibetype_grafana=0 vibetype_debezium=0
+   sudo docker service scale vibetype_vibetype=0 vibetype_postgraphile=0 vibetype_reccoom=0 vibetype_reccoom-consumer=0 vibetype_grafana=0 vibetype_debezium=0 vibetype_zammad-nginx=0 vibetype_zammad-railsserver=0 vibetype_zammad-scheduler=0 vibetype_zammad-websocket=0
    ```
 
    Skip the services of profiles that are not deployed.
+   `grafana` and `zammad` keep their databases in the same cluster, which a switch of the PostgreSQL major in step 3 moves too.
 
 2. Take a full backup and keep it outside the container until the upgrade is verified:
 
