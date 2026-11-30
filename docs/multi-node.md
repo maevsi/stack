@@ -17,7 +17,7 @@ On any other node that path does not exist, and Docker silently creates an empty
 
 ## Which services are pinned
 
-Services holding a production volume: `debezium`, `elasticsearch`, `grafana`, `jobber`, `portainer`, `postgres`, `postgres-backup`, `prometheus`, `reccoom-postgres`, `redis`, `redpanda`, `traefik`, `traefik-certs-dumper` and all five `zammad` services.
+Services holding a production volume: `debezium`, `elasticsearch`, `grafana`, `jobber`, `portainer`, `postgres`, `postgres-backup`, `prometheus`, `redis`, `redpanda`, `traefik`, `traefik-certs-dumper` and all five `zammad` services.
 
 Services holding only a `configurations/` bind mount: `adminer`, `debezium-postgres-connector`, `redpanda-console`.
 

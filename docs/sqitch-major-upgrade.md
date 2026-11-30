@@ -33,7 +33,7 @@ This shorthand runs `psql` inside the database container as its superuser:
 ```sh
 psql_vibetype() {
   sudo docker exec -i "$(sudo docker ps -q -f name=vibetype_postgres.1)" \
-    sh -c 'psql -v ON_ERROR_STOP=1 -U "$(cat /run/secrets/postgres-user)" -d "$(cat /run/secrets/postgres-db)"' "$@"
+    sh -c 'psql -v ON_ERROR_STOP=1 -U "$(cat /run/secrets/postgres-user)" -d "$(cat /run/secrets/postgres-db)" "$@"' psql "$@"
 }
 ```
 
@@ -88,8 +88,18 @@ psql_vibetype() {
    done
    ```
 
-   With the `recommendation` profile deployed, `reccoom-postgres` runs on the same image and moves to the new major the same way.
-   Repeat the cluster dump of step 2 and the commands above for it, with `vibetype_reccoom-postgres` in place of `vibetype_postgres`, `vibetype_reccoom-postgres-data` in place of `vibetype_postgres-data`, `--services reccoom-postgres` in place of `--services postgres`, and `reccoom-` in place of the `postgres-` file name prefix.
+   Since stack 23.1, `reccoom` keeps its data in the `reccoom` schema of the main database, which the new image supports with pgvector, instead of in its own `reccoom-postgres`.
+   With the `recommendation` profile deployed, copy that schema and the version table of its migrations over, while `reccoom-postgres` still runs:
+
+   ```sh
+   R=$(sudo docker ps -q -f name=vibetype_reccoom-postgres.1)
+   sudo docker exec "$R" sh -c 'pg_dump -Fc -n reccoom -t public.alembic_version -U "$(cat /run/secrets/postgres-user)" "$(cat /run/secrets/postgres-db)"' > reccoom.dump
+   psql_vibetype -c 'CREATE EXTENSION IF NOT EXISTS vector'
+   C=$(sudo docker ps -q -f name=vibetype_postgres.1)
+   sudo docker exec -i "$C" sh -c 'pg_restore --exit-on-error --no-owner -U "$(cat /run/secrets/postgres-user)" -d "$(cat /run/secrets/postgres-db)"' < reccoom.dump && echo restored reccoom
+   ```
+
+   The full deploy in step 7 removes the `reccoom-postgres` service, while its `vibetype_reccoom-postgres-data` volume stays until step 8.
 
    The steps below then run on the new major, while the old directories stay as they were for a rollback.
 
@@ -109,7 +119,7 @@ psql_vibetype() {
    psql_vibetype -c "SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots WHERE slot_name = 'debezium'" -c 'DROP PUBLICATION IF EXISTS dbz_publication'
    ```
 
-   A database restored in step 3 has no replication slot, as a dump does not carry slots, so then only the publication is dropped.
+   A database restored in step 3 has no replication slot, as a dump does not carry slots, but it has the publication, which the dump does carry.
    Debezium recreates both on its next start and, as its `snapshot.mode` is `when_needed`, publishes a fresh snapshot of the captured tables, which `reccoom` processes like any other event change.
 
 5. Deploy only the `sqitch` service of the new release, which creates the new schemas, roles and registry:
@@ -159,7 +169,11 @@ psql_vibetype() {
    sudo docker run --rm -v vibetype_postgres-data:/var/lib/postgresql alpine rm -rf /var/lib/postgresql/18
    ```
 
-   Do the same for the `vibetype_reccoom-postgres-data` volume when `reccoom-postgres` moved too.
+   Once `reccoom` works on the main database, also remove the volume of its former database:
+
+   ```sh
+   sudo docker volume rm vibetype_reccoom-postgres-data
+   ```
 
 ## Rolling back
 
@@ -188,7 +202,7 @@ sudo docker run --rm -v vibetype_postgres-data:/var/lib/postgresql alpine \
 dargstack deploy -e production --tag <previous release>
 ```
 
-When `reccoom-postgres` moved too, rename the directory in its `vibetype_reccoom-postgres-data` volume back as well before that deploy.
+The previous release brings back `reccoom-postgres` with its data untouched.
 
 ## Derived data
 
