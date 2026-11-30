@@ -80,7 +80,10 @@ psql_vibetype() {
      sh -c 'pg_restore --exit-on-error -U "$(cat /run/secrets/postgres-user)" -d "$(cat /run/secrets/postgres-db)"' < vibetype-before-upgrade.dump
    ```
 
-   The steps below then run on the new major, while the old directory stays as it was for a rollback.
+   With the `recommendation` profile deployed, `reccoom-postgres` runs on the same image and moves to the new major the same way.
+   Repeat the backups of step 2 and the commands above for it, with `vibetype_reccoom-postgres` in place of `vibetype_postgres`, `vibetype_reccoom-postgres-data` in place of `vibetype_postgres-data`, `--services reccoom-postgres` in place of `--services postgres`, and file names of their own, like `reccoom-before-upgrade.dump`.
+
+   The steps below then run on the new major, while the old directories stay as they were for a rollback.
 
 4. Move the old schemas and the sqitch registry out of the way:
 
@@ -148,6 +151,8 @@ psql_vibetype() {
    sudo docker run --rm -v vibetype_postgres-data:/var/lib/postgresql alpine rm -rf /var/lib/postgresql/18
    ```
 
+   Do the same for the `vibetype_reccoom-postgres-data` volume when `reccoom-postgres` moved too.
+
 ## Rolling back
 
 Until step 8, the old data is untouched in the `_old` schemas.
@@ -174,6 +179,8 @@ sudo docker run --rm -v vibetype_postgres-data:/var/lib/postgresql alpine \
   mv /var/lib/postgresql/18/docker-before-19 /var/lib/postgresql/18/docker
 dargstack deploy -e production --tag <previous release>
 ```
+
+When `reccoom-postgres` moved too, rename the directory in its `vibetype_reccoom-postgres-data` volume back as well before that deploy.
 
 ## Derived data
 
