@@ -1,3 +1,9 @@
+## [23.1.0](https://github.com/maevsi/stack/compare/23.0.0...23.1.0) (2026-11-30)
+
+### Features
+
+* **reccoom:** keep the data in the main database ([da66f36](https://github.com/maevsi/stack/commit/da66f3618f262f3f0cfb00f99beec47450c888f0))
+
 ## [23.0.0](https://github.com/maevsi/stack/compare/22.2.12...23.0.0) (2026-11-30)
 
 ### ⚠ BREAKING CHANGES
