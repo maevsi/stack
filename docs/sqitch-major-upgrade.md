@@ -33,7 +33,7 @@ This shorthand runs `psql` inside the database container as its superuser:
 ```sh
 psql_vibetype() {
   sudo docker exec -i "$(sudo docker ps -q -f name=vibetype_postgres.1)" \
-    sh -c 'psql -v ON_ERROR_STOP=1 -U "$(cat /run/secrets/postgres-user)" -d "$(cat /run/secrets/postgres-db)"' "$@"
+    sh -c 'psql -v ON_ERROR_STOP=1 -U "$(cat /run/secrets/postgres-user)" -d "$(cat /run/secrets/postgres-db)" "$@"' psql "$@"
 }
 ```
 
@@ -119,7 +119,7 @@ psql_vibetype() {
    psql_vibetype -c "SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots WHERE slot_name = 'debezium'" -c 'DROP PUBLICATION IF EXISTS dbz_publication'
    ```
 
-   A database restored in step 3 has no replication slot, as a dump does not carry slots, so then only the publication is dropped.
+   A database restored in step 3 has no replication slot, as a dump does not carry slots, but it has the publication, which the dump does carry.
    Debezium recreates both on its next start and, as its `snapshot.mode` is `when_needed`, publishes a fresh snapshot of the captured tables, which `reccoom` processes like any other event change.
 
 5. Deploy only the `sqitch` service of the new release, which creates the new schemas, roles and registry:
