@@ -1,3 +1,9 @@
+## [23.1.1](https://github.com/maevsi/stack/compare/23.1.0...23.1.1) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([a53c62a](https://github.com/maevsi/stack/commit/a53c62ab8cf09d21001f13786db46e3f68f3fa67))
+
 ## [23.1.0](https://github.com/maevsi/stack/compare/23.0.0...23.1.0) (2026-11-30)
 
 ### Features
