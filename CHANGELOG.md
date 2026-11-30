@@ -1,3 +1,19 @@
+## [23.0.0-beta.4](https://github.com/maevsi/stack/compare/23.0.0-beta.3...23.0.0-beta.4) (2026-11-30)
+
+### ⚠ BREAKING CHANGES
+
+* **reccoom:** upgrade to v0.25
+* **vibetype:** upgrade to v18
+* **postgres:** upgrade to v19
+* **sqitch:** upgrade to v14
+
+### Features
+
+* **postgres:** upgrade to v19 ([c81a7a2](https://github.com/maevsi/stack/commit/c81a7a2759f459e07ad867047f24facf84a17fb7))
+* **reccoom:** upgrade to v0.25 ([471fc1e](https://github.com/maevsi/stack/commit/471fc1e0f3a903a6f6b722973475c4f3a7b14a81))
+* **sqitch:** upgrade to v14 ([e24f179](https://github.com/maevsi/stack/commit/e24f1793e729a690b6e4b2ae271a06604988a1c2))
+* **vibetype:** upgrade to v18 ([b858c33](https://github.com/maevsi/stack/commit/b858c33a2889883a6237d551a3a9d38ad894da55))
+
 ## [23.0.0-beta.3](https://github.com/maevsi/stack/compare/23.0.0-beta.2...23.0.0-beta.3) (2026-11-30)
 
 ### Bug Fixes
