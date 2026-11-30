@@ -20,7 +20,7 @@ Services: debezium, debezium-postgres-connector, postgres, redpanda, redpanda-cl
 
 ### recommendation
 
-Services: postgres, reccoom, reccoom-consumer, reccoom-migration, reccoom-postgres, sqitch, traefik
+Services: postgres, reccoom, reccoom-consumer, reccoom-migration, sqitch, traefik
 
 ### upload
 
@@ -135,10 +135,6 @@ You can track the recommender's event streaming consumer using `redpanda-console
 ### reccoom-migration
 
 You cannot access the recommender's database migration service directly.
-
-### reccoom-postgres
-
-You can access reccoom's database via `adminer`.
 
 ### redis
 
