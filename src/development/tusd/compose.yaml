@@ -27,7 +27,7 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
-    image: tusproject/tusd:v2.10.3@sha256:96c48f09e37eb61d9d9afb538e172aadd77c9feb0a29f11c43c521b7dc332286
+    image: tusproject/tusd:v2.10.4@sha256:ec682f1113ec5a2855fd537a8c8316a6cef6060c945272396e5199a231693027
     secrets:
       - source: tusd-aws
         target: /home/tusd/.aws/credentials
