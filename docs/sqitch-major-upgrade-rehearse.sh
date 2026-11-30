@@ -9,7 +9,7 @@ set -eu
 OLD="$1"
 NEW="$2"
 DATA="${3:-}"
-POSTGRES_IMAGE="${POSTGRES_IMAGE:-ghcr.io/maevsi/postgres:1.0.0}"
+POSTGRES_IMAGE="${POSTGRES_IMAGE:-ghcr.io/maevsi/postgres:2.0.0}"
 NAME="sqitch-major-upgrade-rehearse"
 THIS=$(dirname "$(readlink -f "$0")")
 SECRETS=$(mktemp -d)

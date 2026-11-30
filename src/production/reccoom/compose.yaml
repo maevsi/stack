@@ -5,7 +5,7 @@ services:
         order: start-first
     environment:
       SENTRY_TRACES_SAMPLE_RATE: "0.1"
-    image: ghcr.io/maevsi/reccoom:0.24.2@sha256:e646d3b54d6a031b75cc08cfac2395380fc6941cdd6aca43669f7b9985f469ff
+    image: ghcr.io/maevsi/reccoom:0.25.0@sha256:b92e6287d1c7bd0a932b517b5213bc0bcf38522a3f71a26a9bae7ebd938fdc39
     logging:
       driver: json-file
       options:
@@ -17,7 +17,7 @@ services:
         order: start-first
     environment:
       SENTRY_TRACES_SAMPLE_RATE: "0.1"
-    image: ghcr.io/maevsi/reccoom:0.24.2@sha256:e646d3b54d6a031b75cc08cfac2395380fc6941cdd6aca43669f7b9985f469ff
+    image: ghcr.io/maevsi/reccoom:0.25.0@sha256:b92e6287d1c7bd0a932b517b5213bc0bcf38522a3f71a26a9bae7ebd938fdc39
     logging:
       driver: json-file
       options:
@@ -29,7 +29,7 @@ services:
         order: start-first
     environment:
       SENTRY_TRACES_SAMPLE_RATE: "0.1"
-    image: ghcr.io/maevsi/reccoom:0.24.2@sha256:e646d3b54d6a031b75cc08cfac2395380fc6941cdd6aca43669f7b9985f469ff
+    image: ghcr.io/maevsi/reccoom:0.25.0@sha256:b92e6287d1c7bd0a932b517b5213bc0bcf38522a3f71a26a9bae7ebd938fdc39
   reccoom-postgres:
     deploy:
       placement:

@@ -23,6 +23,8 @@ Rehearse on a copy of the production data first.
 docs/sqitch-major-upgrade-rehearse.sh <old sqitch version> <new sqitch version> <latest postgres-backup dump>
 ```
 
+When the release also moves to a new PostgreSQL major, as stack 23 does from 18 to 19, rehearse on the new image by naming it in `POSTGRES_IMAGE`, like `POSTGRES_IMAGE=ghcr.io/maevsi/postgres:2.0.0`.
+
 It surfaces the constraint violations and the columns left behind before production sees them, including those caused by changes that were applied to the database by hand.
 
 All commands run on the node carrying the `vibetype.storage=true` label.
@@ -52,7 +54,38 @@ psql_vibetype() {
      sh -c 'pg_dump -Fc -U "$(cat /run/secrets/postgres-user)" "$(cat /run/secrets/postgres-db)"' > vibetype-before-upgrade.dump
    ```
 
-3. Move the old schemas and the sqitch registry out of the way:
+   When the release moves to a new PostgreSQL major, also keep the roles, which a database dump leaves out:
+
+   ```sh
+   sudo docker exec "$(sudo docker ps -q -f name=vibetype_postgres.1)" \
+     sh -c 'pg_dumpall --roles-only -U "$(cat /run/secrets/postgres-user)"' > vibetype-roles-before-upgrade.sql
+   ```
+
+3. Only when the release moves to a new PostgreSQL major, like 18 to 19 for stack 23, switch the database to it.
+   A major only reads data directories of its own version, and the image keeps its data in `/var/lib/postgresql/<major>/docker` and refuses to start next to an older one, so the old directory is renamed instead of deleted:
+
+   ```sh
+   sudo docker service scale vibetype_postgres=0
+   sudo docker run --rm -v vibetype_postgres-data:/var/lib/postgresql alpine \
+     mv /var/lib/postgresql/18/docker /var/lib/postgresql/18/docker-before-19
+   dargstack deploy -e production --major --services postgres
+   ```
+
+   Once the new database answers, restore the roles, where only the superuser is reported as existing already, and then the data:
+
+   ```sh
+   sudo docker exec -i "$(sudo docker ps -q -f name=vibetype_postgres.1)" \
+     sh -c 'psql -q -U "$(cat /run/secrets/postgres-user)" -d "$(cat /run/secrets/postgres-db)"' < vibetype-roles-before-upgrade.sql
+   sudo docker exec -i "$(sudo docker ps -q -f name=vibetype_postgres.1)" \
+     sh -c 'pg_restore --exit-on-error -U "$(cat /run/secrets/postgres-user)" -d "$(cat /run/secrets/postgres-db)"' < vibetype-before-upgrade.dump
+   ```
+
+   With the `recommendation` profile deployed, `reccoom-postgres` runs on the same image and moves to the new major the same way.
+   Repeat the backups of step 2 and the commands above for it, with `vibetype_reccoom-postgres` in place of `vibetype_postgres`, `vibetype_reccoom-postgres-data` in place of `vibetype_postgres-data`, `--services reccoom-postgres` in place of `--services postgres`, and file names of their own, like `reccoom-before-upgrade.dump`.
+
+   The steps below then run on the new major, while the old directories stay as they were for a rollback.
+
+4. Move the old schemas and the sqitch registry out of the way:
 
    ```sh
    psql_vibetype <<'EOF'
@@ -65,12 +98,13 @@ psql_vibetype() {
    With the `event-streaming` profile deployed, also drop Debezium's replication slot and publication, which still point at the renamed tables:
 
    ```sh
-   psql_vibetype -c "SELECT pg_drop_replication_slot('debezium')" -c 'DROP PUBLICATION IF EXISTS dbz_publication'
+   psql_vibetype -c "SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots WHERE slot_name = 'debezium'" -c 'DROP PUBLICATION IF EXISTS dbz_publication'
    ```
 
+   A database restored in step 3 has no replication slot, as a dump does not carry slots, so then only the publication is dropped.
    Debezium recreates both on its next start and, as its `snapshot.mode` is `when_needed`, publishes a fresh snapshot of the captured tables, which `reccoom` processes like any other event change.
 
-4. Deploy only the `sqitch` service of the new release, which creates the new schemas, roles and registry:
+5. Deploy only the `sqitch` service of the new release, which creates the new schemas, roles and registry:
 
    ```sh
    dargstack deploy -e production --major --services sqitch
@@ -80,7 +114,7 @@ psql_vibetype() {
    Wait until it logs its last change as `ok`.
    Roles and extensions survive the rename, and the new major only creates them when absent.
 
-5. Copy the data:
+6. Copy the data:
 
    ```sh
    psql_vibetype < docs/sqitch-major-upgrade-14.sql
@@ -97,23 +131,31 @@ psql_vibetype() {
    A contact's email address becomes the only entry of its new list of email addresses, so the copy reports `email_address` as left behind while its value moved.
    The guest counts of events are computed again from the copied guests, as `sqitch` 14 counts seats and adds the count of accepted guests.
 
-6. Deploy the full release, which scales the stopped services back up against the new schema:
+7. Deploy the full release, which scales the stopped services back up against the new schema:
 
    ```sh
    dargstack deploy -e production --major
    ```
 
-   `postgraphile` builds its GraphQL schema once at startup, so it has to start after step 5; when it was not stopped, restart it with `sudo docker service update --force vibetype_postgraphile`.
+   `postgraphile` builds its GraphQL schema once at startup, so it has to start after step 6; when it was not stopped, restart it with `sudo docker service update --force vibetype_postgraphile`.
 
-7. Once the application works, drop the old generation:
+8. Once the application works, drop the old generation:
 
    ```sh
    psql_vibetype -c 'DROP SCHEMA vibetype_old, vibetype_private_old, sqitch_old CASCADE'
    ```
 
+   After a switch of the PostgreSQL major in step 3, also remove the old data directory:
+
+   ```sh
+   sudo docker run --rm -v vibetype_postgres-data:/var/lib/postgresql alpine rm -rf /var/lib/postgresql/18
+   ```
+
+   Do the same for the `vibetype_reccoom-postgres-data` volume when `reccoom-postgres` moved too.
+
 ## Rolling back
 
-Until step 7, the old data is untouched in the `_old` schemas.
+Until step 8, the old data is untouched in the `_old` schemas.
 Drop the new schemas and the new registry, rename the `_old` schemas back, and deploy the previous stack release:
 
 ```sh
@@ -126,7 +168,19 @@ EOF
 dargstack deploy -e production --tag <previous release>
 ```
 
-After step 7, restore the dump from step 2 with `pg_restore --clean`.
+After step 8, restore the dump from step 2 with `pg_restore --clean`.
+
+After a switch of the PostgreSQL major in step 3, the old directory still holds the database as it was before the upgrade, with its schemas never renamed.
+Until it is removed in step 8, stop the database, rename the directory back and deploy the previous stack release instead:
+
+```sh
+sudo docker service scale vibetype_postgres=0
+sudo docker run --rm -v vibetype_postgres-data:/var/lib/postgresql alpine \
+  mv /var/lib/postgresql/18/docker-before-19 /var/lib/postgresql/18/docker
+dargstack deploy -e production --tag <previous release>
+```
+
+When `reccoom-postgres` moved too, rename the directory in its `vibetype_reccoom-postgres-data` volume back as well before that deploy.
 
 ## Derived data
 

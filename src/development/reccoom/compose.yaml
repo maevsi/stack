@@ -152,7 +152,7 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-    image: ghcr.io/maevsi/postgres:1.0.0@sha256:bc38cf3f0650cd3c438cb2f8a8c3dacfa4ca4caf712883b96f9f2380462f333a
+    image: ghcr.io/maevsi/postgres:2.0.0@sha256:cae304910977d1137c6ee5d4c3719053273b5844d8ee8af251b5beb5799e6844
     ports: # dargstack:dev-only
       - 5433:5432 # dargstack:dev-only
     secrets:
