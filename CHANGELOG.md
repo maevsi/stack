@@ -1,3 +1,12 @@
+## [23.0.0-beta.3](https://github.com/maevsi/stack/compare/23.0.0-beta.2...23.0.0-beta.3) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.67.0 ([eb906c5](https://github.com/maevsi/stack/commit/eb906c5bc35490472a85a1f4d23c63b14fa93e93))
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.68.0 ([6b0ef07](https://github.com/maevsi/stack/commit/6b0ef07eb35393de848f5a88bd3cac7d67a1e84f))
+* **deps:** update ghcr.io/maevsi/vibetype:17.67.0 docker digest to bb9f4a9 ([a4b882c](https://github.com/maevsi/stack/commit/a4b882c37a479219ad82990290d7d7d3046242e6))
+* **deps:** update maevsi images ([ada7489](https://github.com/maevsi/stack/commit/ada7489e43d00797322269674a02c09e7f32c9cc))
+
 ## [23.0.0-beta.2](https://github.com/maevsi/stack/compare/23.0.0-beta.1...23.0.0-beta.2) (2026-11-28)
 
 ### Features
