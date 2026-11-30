@@ -31,6 +31,6 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
-    image: adminer:6.3.1-standalone@sha256:b793494e7f5efd44eafbf1ffde301340182571c37fbbfd91a034f22deaf046d9
+    image: adminer:6.3.1-standalone@sha256:7fee0b5a0992f5641b47d4dc788468dbf044fd0487a57500b349f135dbd65886
     volumes:
       - ./configurations/adminer.css:/var/www/html/adminer.css:ro
