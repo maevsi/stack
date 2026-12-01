@@ -1,3 +1,10 @@
+## [23.1.4](https://github.com/maevsi/stack/compare/23.1.3...23.1.4) (2026-12-01)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/postgraphile docker tag to v3.7.0 ([ef7d7d5](https://github.com/maevsi/stack/commit/ef7d7d56cb5e31cb9df44f847d389742b6f02e9a))
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v20.0.0-beta.2 ([9f7111b](https://github.com/maevsi/stack/commit/9f7111bd06b36e86041d201c96de99da396574ca))
+
 ## [23.1.3](https://github.com/maevsi/stack/compare/23.1.2...23.1.3) (2026-12-01)
 
 ### Bug Fixes
