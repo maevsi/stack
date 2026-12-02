@@ -1,3 +1,15 @@
+## [24.0.0-beta.1](https://github.com/maevsi/stack/compare/23.1.10...24.0.0-beta.1) (2026-12-02)
+
+### ⚠ BREAKING CHANGES
+
+* **vibetype:** upgrade to v21 (#392)
+* **sqitch:** upgrade to v15 (#391)
+
+### Features
+
+* **sqitch:** upgrade to v15 ([#391](https://github.com/maevsi/stack/issues/391)) ([d2459ab](https://github.com/maevsi/stack/commit/d2459ab7525b0d1d82104350b25856e1be5a3267))
+* **vibetype:** upgrade to v21 ([#392](https://github.com/maevsi/stack/issues/392)) ([55f5bee](https://github.com/maevsi/stack/commit/55f5bee180d3aba78cf56da6c78722d0904b3a0a))
+
 ## [23.1.10](https://github.com/maevsi/stack/compare/23.1.9...23.1.10) (2026-12-02)
 
 ### Bug Fixes
