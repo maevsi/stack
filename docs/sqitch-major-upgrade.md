@@ -39,7 +39,7 @@ psql_vibetype() {
 
 ## Procedure
 
-1. Stop every service that reads or writes the database, so nothing changes while the data moves:
+1. Pause the UptimeRobot monitors, so the downtime raises no alerts, then stop every service that reads or writes the database, so nothing changes while the data moves:
 
    ```sh
    sudo docker service scale vibetype_vibetype=0 vibetype_postgraphile=0 vibetype_reccoom=0 vibetype_reccoom-consumer=0 vibetype_grafana=0 vibetype_debezium=0 vibetype_zammad-nginx=0 vibetype_zammad-railsserver=0 vibetype_zammad-scheduler=0 vibetype_zammad-websocket=0
@@ -74,6 +74,9 @@ psql_vibetype() {
      mv /var/lib/postgresql/18/docker /var/lib/postgresql/18/docker-before-19
    dargstack deploy -e production --major --services postgres
    ```
+
+   This deploy already moves production to the new release, so later deploys of it leave out `--major`.
+   Passed again, the flag makes `dargstack` look for the major after the new one, which does not exist yet, and fail.
 
    Once the new database answers, restore the roles, where only the superuser is reported as existing already, and then every database, where the one the image created on start is restored into and the others are created:
 
@@ -113,7 +116,7 @@ psql_vibetype() {
    EOF
    ```
 
-   With the `event-streaming` profile deployed, also drop Debezium's replication slot and publication, which still point at the renamed tables:
+   Also drop Debezium's replication slot and publication, which still point at the renamed tables:
 
    ```sh
    psql_vibetype -c "SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots WHERE slot_name = 'debezium'" -c 'DROP PUBLICATION IF EXISTS dbz_publication'
@@ -129,6 +132,7 @@ psql_vibetype() {
    sudo docker service logs --follow vibetype_sqitch
    ```
 
+   After a switch of the PostgreSQL major in step 3, which already passed `--major`, leave the flag out here.
    Wait until it logs its last change as `ok`.
    Roles and extensions survive the rename, and the new major only creates them when absent.
 
@@ -149,10 +153,12 @@ psql_vibetype() {
 7. Deploy the full release, which scales the stopped services back up against the new schema:
 
    ```sh
-   dargstack deploy -e production --major
+   dargstack deploy -e production
    ```
 
-   `postgraphile` builds its GraphQL schema once at startup, so it has to start after step 6; when it was not stopped, restart it with `sudo docker service update --force vibetype_postgraphile`.
+   It leaves out `--major`, as step 3 or 5 already deployed the new release with it.
+   `postgraphile` reloads its GraphQL schema when the database schema changes, so it needs no restart, even when it was not stopped.
+   Resume the UptimeRobot monitors once the application answers again.
 
 8. Once the application works, drop the old generation:
 
