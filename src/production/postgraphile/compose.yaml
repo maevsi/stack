@@ -7,7 +7,7 @@ services:
         - traefik.http.routers.postgraphile-secure-ruru.tls.certresolver=default
       update_config:
         order: start-first
-    image: ghcr.io/maevsi/postgraphile:3.7.0@sha256:989ce0aaf30cc9a456f7b5a6e0781c6a39d449fbfece2f5b769fffe4ef56d77d
+    image: ghcr.io/maevsi/postgraphile:3.8.0@sha256:2686be76fb79c682c549cf4439a5b3820c8f5491f1425c7713b19df8c6a0bad8
     logging:
       driver: json-file
       options:
