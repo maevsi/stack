@@ -14,7 +14,7 @@ services:
         order: start-first
     environment:
       NUXT_PUBLIC_SENTRY_ENABLED: "true"
-    image: ghcr.io/maevsi/vibetype:21.8.0@sha256:9c79f4e874dce6ef4bbaf5b0a80718a8c551deeb8a0e08d5efec1a95a8a3f995
+    image: ghcr.io/maevsi/vibetype:21.9.0@sha256:2c7911ff7405644f58e3af9ff750f3fe3afb5d0d2ef95dac142a35ae90787cac
     logging:
       driver: json-file
       options:
