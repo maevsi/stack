@@ -3,7 +3,7 @@ secrets:
     # The notification endpoint's secret.
     file: ~~/artifacts/secrets/vibetype-api-notification.secret
   vibetype-aws-credentials:
-    # The cloud computing provider's user credentials.
+    # The cloud computing provider's user credentials for email, and the upload bucket's credentials for image moderation.
     file: ~~/artifacts/secrets/vibetype-aws-credentials.secret
   vibetype-firebase-service-account-credentials:
     # The notification provider's service account credentials.
@@ -53,6 +53,8 @@ services:
       NUXT_PUBLIC_TURNSTILE_SITE_KEY: ${VIBETYPE_NUXT_PUBLIC_TURNSTILE_SITE_KEY}
       NUXT_PUBLIC_VIBETYPE_EMAIL_LIMIT24H: ${VIBETYPE_NUXT_PUBLIC_VIBETYPE_EMAIL_LIMIT24H}
       NUXT_PUBLIC_VIBETYPE_UPLOAD_SIZE_MAX: ${TUSD_MAX_SIZE} # shared with tusd's `-max-size`, so the frontend rejects what tusd would
+      NUXT_VIBETYPE_UPLOAD_S3_ENDPOINT: ${TUSD_ENDPOINT} # tusd's bucket, from which uploaded images are read for moderation
+      NUXT_VIBETYPE_UPLOAD_S3_REGION: ${TUSD_REGION}
       PGHOST: postgres
     image: vibetype/vibetype:development
     secrets:
@@ -99,6 +101,10 @@ x-dargstack:
         [stomper]
         aws_access_key_id = {{secret:vibetype-aws-credentials-access-key-id}}
         aws_secret_access_key = {{secret:vibetype-aws-credentials-access-key}}
+
+        [upload]
+        aws_access_key_id = {{secret:minio-root-user}}
+        aws_secret_access_key = {{secret:minio-root-password}}
     vibetype-aws-credentials-access-key:
       type: third_party
     vibetype-aws-credentials-access-key-id:
