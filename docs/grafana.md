@@ -94,6 +94,36 @@ The notifications pending rule only fires once a notification is created, so it 
 - **Summary annotation**: "The change data capture's replication slot is missing, inactive, or more than 256 MB behind, so database changes are not streamed."
 - **Contact point**: `Discord`
 
+### Alert rule: sign-in failure burst
+
+Add under **Alerting → Alert rules → New alert rule**, in the `Security` folder.
+
+This catches credential stuffing, where many accounts are tried from many addresses so that neither the reverse proxy's limit per address nor the throttle per account stops it.
+It needs the `vibetype_private.rate_limit` table from sqitch's `rate_limit` migration.
+
+- **Query (A)**, on the PostgreSQL datasource, code mode: `SELECT COUNT(*) FROM vibetype_private.rate_limit WHERE action = 'jwt_create' AND last_at > CURRENT_TIMESTAMP - INTERVAL '5 minutes'`
+- **Reduce (B)**: last of A
+- **Threshold (C)**: B is above 50, this is the alert condition
+- **Evaluation**: every `1m`, for `0s`, group `Security`, repeat every 1 day
+- **No data / error state**: `OK` / `Error`
+- **Summary annotation**: "More than 50 accounts or unknown identifiers failed to sign in within 5 minutes, which suggests an automated attack."
+- **Contact point**: `Discord`
+
+### Alert rule: sign-in throttled persistently
+
+Add under **Alerting → Alert rules → New alert rule**, in the `Security` folder.
+
+This catches someone guessing the password of one account over a long time.
+Ten failures in a row are only reached after waiting through the throttle's growing delays, so a user who forgot their password rarely gets there.
+
+- **Query (A)**, on the PostgreSQL datasource, code mode: `SELECT COUNT(*) FROM vibetype_private.rate_limit WHERE action = 'jwt_create' AND count >= 10`
+- **Reduce (B)**: last of A
+- **Threshold (C)**: B is above 0, this is the alert condition
+- **Evaluation**: every `1m`, for `0s`, group `Security`, repeat every 1 day
+- **No data / error state**: `OK` / `Error`
+- **Summary annotation**: "An account or unknown identifier failed to sign in at least 10 times in a row, which suggests its password is being guessed."
+- **Contact point**: `Discord`
+
 ## Dashboards
 
 Add under **Dashboards → New → Import**.
