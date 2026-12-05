@@ -1,3 +1,10 @@
+## [24.0.15](https://github.com/maevsi/stack/compare/24.0.14...24.0.15) (2026-12-05)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v23 ([a395939](https://github.com/maevsi/stack/commit/a39593928474902af42deabd754344b9bdee122c))
+* **deps:** update maevsi images ([d440b5d](https://github.com/maevsi/stack/commit/d440b5d75d567ce73d757fbf1628b43268d7d4fe))
+
 ## [24.0.14](https://github.com/maevsi/stack/compare/24.0.13...24.0.14) (2026-12-04)
 
 ### Bug Fixes
