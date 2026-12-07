@@ -7,4 +7,4 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
-    image: ghcr.io/observabilitystack/geoip-api:2026-48@sha256:eefe9ecf67093d8acefc3ec566692f9ed2d5027a0d7e4138c51e49e9e68bf5fc
+    image: ghcr.io/observabilitystack/geoip-api:2026-49@sha256:b89894ff6d3bbfb2ab2c4e194564fd0ec12642b260c34c7f6169ea5d9c214b0e
