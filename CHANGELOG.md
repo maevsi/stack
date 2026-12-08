@@ -1,3 +1,9 @@
+## [24.0.20](https://github.com/maevsi/stack/compare/24.0.19...24.0.20) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/sqitch docker tag to v15.5.0 ([91b27aa](https://github.com/maevsi/stack/commit/91b27aa09801b12242e5a8a6a661961b8e6245b4))
+
 ## [24.0.19](https://github.com/maevsi/stack/compare/24.0.18...24.0.19) (2026-12-08)
 
 ### Bug Fixes
