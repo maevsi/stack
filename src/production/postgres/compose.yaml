@@ -70,6 +70,9 @@ services:
       - postgres-user
     volumes:
       - postgres-backup-data:/backups/
+      # Covers the image's `VOLUME /var/lib/postgresql`, which otherwise leaves an anonymous volume behind with every task.
+      - type: tmpfs
+        target: /var/lib/postgresql/
 volumes:
   postgres-backup-data:
     # The database backup's data.
