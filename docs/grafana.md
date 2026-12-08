@@ -109,20 +109,6 @@ The write-ahead log is then never truncated and keeps growing until the disk is 
 - **Summary annotation**: "Prometheus failed to compact its time series database, so its write-ahead log is no longer truncated and grows until the disk is full."
 - **Contact point**: `Discord`
 
-### Alert rule: disk space low
-
-Add under **Alerting → Alert rules → New alert rule**, in the `Infrastructure` folder.
-
-A full disk makes services fail in ways that are hard to trace back to it, such as corrupt writes, so this warns while there is still room to clean up.
-
-- **Query (A)**, on the Prometheus datasource: `min by (instance, mountpoint) (node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs"})`
-- **Reduce (B)**: last of A
-- **Threshold (C)**: B is below 0.1, this is the alert condition
-- **Evaluation**: every `1m`, for `10m`, group `Critical`, repeat every 1 day
-- **No data / error state**: `Alerting` / `Error`
-- **Summary annotation**: "A filesystem has less than 10 % of its space left."
-- **Contact point**: `Discord`
-
 ### Alert rule: sign-in failure burst
 
 Add under **Alerting → Alert rules → New alert rule**, in the `Security` folder.
