@@ -47,7 +47,7 @@ secrets:
 services:
   postgres:
     # You can access the database via `adminer`.
-    command: -c vibetype.jwt_expiry_duration='1 month' -c wal_level=logical -c max_slot_wal_keep_size=1GB
+    command: -c vibetype.jwt_expiry_duration='1 month' -c wal_level=logical -c max_slot_wal_keep_size=1GB -c tcp_keepalives_idle=600 -c tcp_keepalives_interval=30 -c tcp_keepalives_count=10 # keepalives refresh Swarm's IPVS entry, which silently drops a connection idle for 900 seconds (https://github.com/moby/moby/issues/31208), like PostGraphile's watch connection that receives schema changes
     deploy:
       labels:
         - dargstack.profiles=default,analytics,event-streaming,recommendation,zammad
@@ -68,11 +68,6 @@ services:
       - postgres-db
       - postgres-password
       - postgres-user
-    # sysctls:
-    #   # Prevent Docker Swarm from killing connections (https://github.com/moby/moby/issues/31208)
-    #   - net.ipv4.tcp_keepalive_time=600
-    #   - net.ipv4.tcp_keepalive_intvl=30
-    #   - net.ipv4.tcp_keepalive_probes=10
     volumes:
       - postgres-data:/var/lib/postgresql/
 volumes:
