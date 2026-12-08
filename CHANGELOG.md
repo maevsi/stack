@@ -1,3 +1,9 @@
+## [24.0.22](https://github.com/maevsi/stack/compare/24.0.21...24.0.22) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([b63bcea](https://github.com/maevsi/stack/commit/b63bcea8a3b7d916ee3cf17d386ab0c5c6ebc3e3))
+
 ## [24.0.21](https://github.com/maevsi/stack/compare/24.0.20...24.0.21) (2026-12-08)
 
 ### Bug Fixes
