@@ -1,3 +1,10 @@
+## [24.0.18](https://github.com/maevsi/stack/compare/24.0.17...24.0.18) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([0221a7c](https://github.com/maevsi/stack/commit/0221a7c949ca8afedc2bba45d43be46440255f01))
+* **deps:** update maevsi images ([553d700](https://github.com/maevsi/stack/commit/553d7003f510f2ee5d307d210d45054917adadbf))
+
 ## [24.0.17](https://github.com/maevsi/stack/compare/24.0.16...24.0.17) (2026-12-07)
 
 ### Bug Fixes
