@@ -1,3 +1,10 @@
+## [24.0.19](https://github.com/maevsi/stack/compare/24.0.18...24.0.19) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update adminer:6.3.1-standalone docker digest to f80d704 ([8f9874c](https://github.com/maevsi/stack/commit/8f9874c3e632fad5806066b6e78c12c69fda7f66))
+* **deps:** update maevsi images ([0a93718](https://github.com/maevsi/stack/commit/0a937188a996160149eb11e156ab489f87c50b2a))
+
 ## [24.0.18](https://github.com/maevsi/stack/compare/24.0.17...24.0.18) (2026-12-08)
 
 ### Bug Fixes
