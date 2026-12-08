@@ -1,3 +1,9 @@
+## [24.0.21](https://github.com/maevsi/stack/compare/24.0.20...24.0.21) (2026-12-08)
+
+### Bug Fixes
+
+* **backup:** stop leaving anonymous volumes and upload dumps the same night ([#400](https://github.com/maevsi/stack/issues/400)) ([18a47ce](https://github.com/maevsi/stack/commit/18a47ce21a286471dfa3e136d7bf76f44dffb48e))
+
 ## [24.0.20](https://github.com/maevsi/stack/compare/24.0.19...24.0.20) (2026-12-08)
 
 ### Bug Fixes
