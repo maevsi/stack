@@ -94,6 +94,21 @@ The notifications pending rule only fires once a notification is created, so it 
 - **Summary annotation**: "The change data capture's replication slot is missing, inactive, or more than 256 MB behind, so database changes are not streamed."
 - **Contact point**: `Discord`
 
+### Alert rule: metrics compaction failing
+
+Add under **Alerting → Alert rules → New alert rule**, in the `Infrastructure` folder.
+
+This catches Prometheus failing to compact its time series database, for example when a write was cut short by a full disk and left a corrupt write-ahead log segment behind.
+The write-ahead log is then never truncated and keeps growing until the disk is full, without anything else looking wrong.
+
+- **Query (A)**, on the Prometheus datasource: `increase(prometheus_tsdb_compactions_failed_total[3h])`
+- **Reduce (B)**: last of A
+- **Threshold (C)**: B is above 0, this is the alert condition
+- **Evaluation**: every `1m`, for `0s`, group `Critical`, repeat every 1 day
+- **No data / error state**: `Alerting` / `Error`
+- **Summary annotation**: "Prometheus failed to compact its time series database, so its write-ahead log is no longer truncated and grows until the disk is full."
+- **Contact point**: `Discord`
+
 ### Alert rule: sign-in failure burst
 
 Add under **Alerting → Alert rules → New alert rule**, in the `Security` folder.
