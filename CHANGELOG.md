@@ -1,3 +1,9 @@
+## [24.0.25](https://github.com/maevsi/stack/compare/24.0.24...24.0.25) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype:24.0.0 docker digest to f9fab36 ([c292846](https://github.com/maevsi/stack/commit/c2928463f7639f13999852ad6fcf71b15413aa75))
+
 ## [24.0.24](https://github.com/maevsi/stack/compare/24.0.23...24.0.24) (2026-12-08)
 
 ### Bug Fixes
