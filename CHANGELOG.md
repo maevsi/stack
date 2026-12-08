@@ -1,3 +1,9 @@
+## [24.0.24](https://github.com/maevsi/stack/compare/24.0.23...24.0.24) (2026-12-08)
+
+### Bug Fixes
+
+* **postgres-backup:** dump every database the secret lists ([#402](https://github.com/maevsi/stack/issues/402)) ([7e379df](https://github.com/maevsi/stack/commit/7e379dfe82caa00f0928c9bb606f5b378e46ce9b))
+
 ## [24.0.23](https://github.com/maevsi/stack/compare/24.0.22...24.0.23) (2026-12-08)
 
 ### Bug Fixes
