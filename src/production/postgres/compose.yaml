@@ -1,6 +1,6 @@
 secrets:
   postgres-backup-db:
-    # The database's name.
+    # The names of the databases to back up, separated by commas or whitespace.
     external: true
 services:
   postgres:
@@ -27,30 +27,33 @@ services:
       - sh
       - -c
       - |
-        # Dumps daily at midnight with the database's own image, so pg_dump always matches the server's major, and keeps the last day, 7 daily, 4 weekly and 6 monthly dumps.
-        db=$$(cat /run/secrets/postgres-backup-db)
-        export PGHOST=postgres PGDATABASE="$$db" PGUSER="$$(cat /run/secrets/postgres-user)" PGPASSWORD="$$(cat /run/secrets/postgres-password)"
+        # Dumps each database the secret lists, separated by commas or whitespace, daily at midnight with the database's own image, so pg_dump always matches the server's major, and keeps the last day, 7 daily, 4 weekly and 6 monthly dumps.
+        dbs=$$(tr , ' ' < /run/secrets/postgres-backup-db)
+        export PGHOST=postgres PGUSER="$$(cat /run/secrets/postgres-user)" PGPASSWORD="$$(cat /run/secrets/postgres-password)"
         mkdir -p /backups/last /backups/daily /backups/weekly /backups/monthly
         cd /backups
         touch /tmp/started
         while :; do
           sleep $$((86400 - $$(date +%s) % 86400))
-          file="$$db-$$(date +%Y%m%d-%H%M%S).sql.gz"
-          if pg_dump -Z1 -f "last/$$file.tmp"; then
-            mv "last/$$file.tmp" "last/$$file"
-            ln -sf "$$file" "last/$$db-latest.sql.gz"
-            ln -f "last/$$file" "daily/$$db-$$(date +%Y%m%d).sql.gz"
-            ln -f "last/$$file" "weekly/$$db-$$(date +%G%V).sql.gz"
-            ln -f "last/$$file" "monthly/$$db-$$(date +%Y%m).sql.gz"
-            find last -name "$$db-2*.sql.gz" -mmin +1440 -delete
-            find daily -name "$$db-*.sql.gz" -mtime +7 -delete
-            find weekly -name "$$db-*.sql.gz" -mtime +29 -delete
-            find monthly -name "$$db-*.sql.gz" -mtime +187 -delete
-            echo "backed up to $$file"
-          else
-            rm -f "last/$$file.tmp"
-            echo "backup failed" >&2
-          fi
+          now=$$(date +%Y%m%d-%H%M%S) day=$$(date +%Y%m%d) week=$$(date +%G%V) month=$$(date +%Y%m)
+          for db in $$dbs; do
+            file="$$db-$$now.sql.gz"
+            if pg_dump -Z1 -d "$$db" -f "last/$$file.tmp"; then
+              mv "last/$$file.tmp" "last/$$file"
+              ln -sf "$$file" "last/$$db-latest.sql.gz"
+              ln -f "last/$$file" "daily/$$db-$$day.sql.gz"
+              ln -f "last/$$file" "weekly/$$db-$$week.sql.gz"
+              ln -f "last/$$file" "monthly/$$db-$$month.sql.gz"
+              find last -name "$$db-2*.sql.gz" -mmin +1440 -delete
+              find daily -name "$$db-*.sql.gz" -mtime +7 -delete
+              find weekly -name "$$db-*.sql.gz" -mtime +29 -delete
+              find monthly -name "$$db-*.sql.gz" -mtime +187 -delete
+              echo "backed up $$db to $$file"
+            else
+              rm -f "last/$$file.tmp"
+              echo "backup of $$db failed" >&2
+            fi
+          done
         done
     healthcheck:
       # Unhealthy once a day passes without a new dump, which a failing pg_dump leaves behind.
