@@ -1,3 +1,9 @@
+## [24.0.26](https://github.com/maevsi/stack/compare/24.0.25...24.0.26) (2026-12-08)
+
+### Bug Fixes
+
+* **postgres:** keep idle connections alive through swarm ([#404](https://github.com/maevsi/stack/issues/404)) ([14f2e4e](https://github.com/maevsi/stack/commit/14f2e4ed3ddee5a0770316b43e6464cdfacc5c10))
+
 ## [24.0.25](https://github.com/maevsi/stack/compare/24.0.24...24.0.25) (2026-12-08)
 
 ### Bug Fixes
