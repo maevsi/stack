@@ -3,7 +3,7 @@ x-zammad-service:
   configs:
     - source: zammad-docker-entrypoint-bf26d9ee
       target: /opt/zammad/bin/docker-entrypoint
-      mode: "0555"
+      mode: 0o555
   deploy:
     labels:
       - dargstack.profiles=zammad

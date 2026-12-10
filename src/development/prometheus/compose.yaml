@@ -7,7 +7,7 @@ services:
     configs:
       - source: prometheus-config-0fb62db9
         target: /etc/prometheus/prometheus.yml
-        mode: "0444"
+        mode: 0o444
     deploy:
       labels:
         - dargstack.profiles=analytics
