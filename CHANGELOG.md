@@ -1,3 +1,9 @@
+## [24.1.1](https://github.com/maevsi/stack/compare/24.1.0...24.1.1) (2026-12-10)
+
+### Bug Fixes
+
+* **swarm:** write config modes as octal numbers ([#405](https://github.com/maevsi/stack/issues/405)) ([26a6501](https://github.com/maevsi/stack/commit/26a650170065a896eb0d00753336652ad96d67d5))
+
 ## [24.1.0](https://github.com/maevsi/stack/compare/24.0.28...24.1.0) (2026-12-10)
 
 ### Features
