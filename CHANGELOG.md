@@ -1,3 +1,9 @@
+## [24.1.0](https://github.com/maevsi/stack/compare/24.0.28...24.1.0) (2026-12-10)
+
+### Features
+
+* **swarm:** convert file bind mounts to swarm configs ([#325](https://github.com/maevsi/stack/issues/325)) ([87a40e1](https://github.com/maevsi/stack/commit/87a40e1816eeb689479439800eb08fd58c22929a))
+
 ## [24.0.28](https://github.com/maevsi/stack/compare/24.0.27...24.0.28) (2026-12-09)
 
 ### Bug Fixes
