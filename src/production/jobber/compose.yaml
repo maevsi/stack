@@ -10,16 +10,16 @@ services:
         # jobber refuses a Jobfile its user does not own.
         uid: "1000"
         gid: "1000"
-        mode: "0444"
+        mode: 0o444
       - source: jobber-sink-error-6f8366e3
         target: /srv/sinks/sentry/error.sh
-        mode: "0555"
+        mode: 0o555
       - source: jobber-sink-in-progress-54c52e4f
         target: /srv/sinks/sentry/in-progress.sh
-        mode: "0555"
+        mode: 0o555
       - source: jobber-sink-ok-f6e01508
         target: /srv/sinks/sentry/ok.sh
-        mode: "0555"
+        mode: 0o555
     deploy:
       placement:
         constraints:

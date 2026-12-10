@@ -9,7 +9,7 @@ services:
     configs:
       - source: debezium-log4j-db7de606
         target: /kafka/config/log4j.properties
-        mode: "0444"
+        mode: 0o444
     deploy:
       labels:
         - dargstack.profiles=event-streaming
@@ -37,7 +37,7 @@ services:
     configs:
       - source: debezium-connector-entrypoint-f050e98d
         target: /entrypoint.sh
-        mode: "0444"
+        mode: 0o444
     deploy:
       labels:
         - dargstack.profiles=event-streaming
