@@ -1,11 +1,11 @@
 configs:
   jobber-a718c8e7: (( prune ))
-  jobber-prod-a1900397:
+  jobber-prod-d867c1be:
     file: ./configurations/.jobber
 services:
   jobber:
     configs:
-      - source: jobber-prod-a1900397
+      - source: jobber-prod-d867c1be
         target: /home/jobberuser/.jobber
         # jobber refuses a Jobfile its user does not own.
         uid: "1000"

@@ -5,7 +5,7 @@ jobs:
     cmd: |
       /srv/sinks/sentry/in-progress.sh
       source .venv/bin/activate
-      aws s3 sync /backups s3://$(cat /run/secrets/jobber-aws-bucket)/backups
+      aws s3 sync /backups s3://$(cat /run/secrets/jobber-aws-bucket)/backups --exclude "*.tmp"
       deactivate
       sleep 3
     # An hour after `postgres-backup` dumps at midnight, so the night's dump is uploaded the same night instead of the next.
