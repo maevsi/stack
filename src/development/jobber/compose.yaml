@@ -29,6 +29,9 @@ services:
     configs:
       - source: jobber-a718c8e7
         target: /home/jobberuser/.jobber
+        # jobber refuses a Jobfile its user does not own.
+        uid: "1000"
+        gid: "1000"
         mode: "0444"
       - source: jobber-sink-error-6f8366e3
         target: /srv/sinks/sentry/error.sh
