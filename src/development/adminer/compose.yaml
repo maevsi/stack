@@ -1,3 +1,6 @@
+configs:
+  adminer-css-4407513d:
+    file: ./configurations/adminer.css
 services:
   adminer:
     # You can access the database's frontend at [adminer.app.localhost](https://adminer.app.localhost/).
@@ -31,6 +34,8 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+    configs:
+      - source: adminer-css-4407513d
+        target: /var/www/html/adminer.css
+        mode: "0444"
     image: adminer:6.3.1-standalone@sha256:f80d7046f15b716c3f04cd68a3572c649d26a6f1296784c038f4092bb6897ff7
-    volumes:
-      - ./configurations/adminer.css:/var/www/html/adminer.css:ro
