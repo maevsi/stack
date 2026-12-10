@@ -8,7 +8,8 @@ jobs:
       aws s3 sync /backups s3://$(cat /run/secrets/jobber-aws-bucket)/backups
       deactivate
       sleep 3
-    time: 0 0 0 *
+    # An hour after `postgres-backup` dumps at midnight, so the night's dump is uploaded the same night instead of the next.
+    time: 0 0 1 *
     notifyOnSuccess:
       - type: program
         path: /srv/sinks/sentry/ok.sh

@@ -5,7 +5,7 @@ services:
         order: start-first
     environment:
       SENTRY_TRACES_SAMPLE_RATE: "0.1"
-    image: ghcr.io/maevsi/reccoom:0.24.0@sha256:a46fd7b20bd7a0ecaf7042d03ad2578847561666a001da0bedc380efa961375c
+    image: ghcr.io/maevsi/reccoom:0.26.4@sha256:d839fc4512c61b7c0e90c8b3c668d24d798b998d4c3086ad1af11fcc822f6dfd
     logging:
       driver: json-file
       options:
@@ -17,7 +17,7 @@ services:
         order: start-first
     environment:
       SENTRY_TRACES_SAMPLE_RATE: "0.1"
-    image: ghcr.io/maevsi/reccoom:0.24.0@sha256:a46fd7b20bd7a0ecaf7042d03ad2578847561666a001da0bedc380efa961375c
+    image: ghcr.io/maevsi/reccoom:0.26.4@sha256:d839fc4512c61b7c0e90c8b3c668d24d798b998d4c3086ad1af11fcc822f6dfd
     logging:
       driver: json-file
       options:
@@ -29,16 +29,4 @@ services:
         order: start-first
     environment:
       SENTRY_TRACES_SAMPLE_RATE: "0.1"
-    image: ghcr.io/maevsi/reccoom:0.24.0@sha256:a46fd7b20bd7a0ecaf7042d03ad2578847561666a001da0bedc380efa961375c
-  reccoom-postgres:
-    deploy:
-      placement:
-        constraints:
-          - node.labels.vibetype.storage == true
-      update_config:
-        order: stop-first
-    logging:
-      driver: json-file
-      options:
-        max-file: "3"
-        max-size: 20m
+    image: ghcr.io/maevsi/reccoom:0.26.4@sha256:d839fc4512c61b7c0e90c8b3c668d24d798b998d4c3086ad1af11fcc822f6dfd

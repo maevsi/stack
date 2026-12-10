@@ -25,6 +25,7 @@ Adding something that others may start to use is not breaking, as long as the se
 - Its body states what it requires: the service, the minimum version, and what happens when that is missing.
 - While `beta` carries breaking changes, the service keeps one draft pull request from `beta` to `main`, titled `ci(release)!: v<major>`, that lists every breaking pull request and explains how to upgrade.
 - `main` is brought into `beta` through pull requests titled `chore(beta): merge main`, merged with a merge commit so both branches keep sharing their history.
+  A conflict in `CHANGELOG.md` keeps both sides, with main's new releases below beta's prereleases, as the release merge replaces main's changelog with beta's and would otherwise drop every release published on `main` since the previous major.
 - Breaking changes stay on `beta` until the bundle is released, so a service publishes one major for many breaking changes instead of one each.
 
 A service that is still on `0.x`, currently `reccoom`, follows the same rules with one difference: it never uses `!`, in commits or pull request titles.

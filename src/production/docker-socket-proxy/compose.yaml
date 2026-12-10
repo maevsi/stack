@@ -26,7 +26,7 @@ services:
         order: start-first
     env_file:
       - ./configurations/allowlist.env
-    image: ghcr.io/tecnativa/docker-socket-proxy:lts@sha256:be1ac64f33bd82043beb504822a17ba6b71668ea1ad7cf51a9a01d27bb7ab047
+    image: ghcr.io/tecnativa/docker-socket-proxy:lts@sha256:2f1c79c16e1fb537eefaa200fb0a849a2c0356b73222f94cde252fa9de8dcfc4
     logging:
       driver: json-file
       options:

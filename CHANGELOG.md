@@ -1,3 +1,462 @@
+## [24.0.28](https://github.com/maevsi/stack/compare/24.0.27...24.0.28) (2026-12-09)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v24.0.5 ([7b4a493](https://github.com/maevsi/stack/commit/7b4a493cf227117677b11c89da96c35aac50eafb))
+
+## [24.0.27](https://github.com/maevsi/stack/compare/24.0.26...24.0.27) (2026-12-09)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v24.0.3 ([356ac08](https://github.com/maevsi/stack/commit/356ac0837c534e0a829f5d73fb8b16e58a8d01b6))
+
+## [24.0.26](https://github.com/maevsi/stack/compare/24.0.25...24.0.26) (2026-12-08)
+
+### Bug Fixes
+
+* **postgres:** keep idle connections alive through swarm ([#404](https://github.com/maevsi/stack/issues/404)) ([14f2e4e](https://github.com/maevsi/stack/commit/14f2e4ed3ddee5a0770316b43e6464cdfacc5c10))
+
+## [24.0.25](https://github.com/maevsi/stack/compare/24.0.24...24.0.25) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype:24.0.0 docker digest to f9fab36 ([c292846](https://github.com/maevsi/stack/commit/c2928463f7639f13999852ad6fcf71b15413aa75))
+
+## [24.0.24](https://github.com/maevsi/stack/compare/24.0.23...24.0.24) (2026-12-08)
+
+### Bug Fixes
+
+* **postgres-backup:** dump every database the secret lists ([#402](https://github.com/maevsi/stack/issues/402)) ([7e379df](https://github.com/maevsi/stack/commit/7e379dfe82caa00f0928c9bb606f5b378e46ce9b))
+
+## [24.0.23](https://github.com/maevsi/stack/compare/24.0.22...24.0.23) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v24 ([#401](https://github.com/maevsi/stack/issues/401)) ([46857ef](https://github.com/maevsi/stack/commit/46857efce68fa3a58b992babe984885fdd49b1ee))
+
+## [24.0.22](https://github.com/maevsi/stack/compare/24.0.21...24.0.22) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([b63bcea](https://github.com/maevsi/stack/commit/b63bcea8a3b7d916ee3cf17d386ab0c5c6ebc3e3))
+
+## [24.0.21](https://github.com/maevsi/stack/compare/24.0.20...24.0.21) (2026-12-08)
+
+### Bug Fixes
+
+* **backup:** stop leaving anonymous volumes and upload dumps the same night ([#400](https://github.com/maevsi/stack/issues/400)) ([18a47ce](https://github.com/maevsi/stack/commit/18a47ce21a286471dfa3e136d7bf76f44dffb48e))
+
+## [24.0.20](https://github.com/maevsi/stack/compare/24.0.19...24.0.20) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/sqitch docker tag to v15.5.0 ([91b27aa](https://github.com/maevsi/stack/commit/91b27aa09801b12242e5a8a6a661961b8e6245b4))
+
+## [24.0.19](https://github.com/maevsi/stack/compare/24.0.18...24.0.19) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update adminer:6.3.1-standalone docker digest to f80d704 ([8f9874c](https://github.com/maevsi/stack/commit/8f9874c3e632fad5806066b6e78c12c69fda7f66))
+* **deps:** update maevsi images ([0a93718](https://github.com/maevsi/stack/commit/0a937188a996160149eb11e156ab489f87c50b2a))
+
+## [24.0.18](https://github.com/maevsi/stack/compare/24.0.17...24.0.18) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([0221a7c](https://github.com/maevsi/stack/commit/0221a7c949ca8afedc2bba45d43be46440255f01))
+* **deps:** update maevsi images ([553d700](https://github.com/maevsi/stack/commit/553d7003f510f2ee5d307d210d45054917adadbf))
+
+## [24.0.17](https://github.com/maevsi/stack/compare/24.0.16...24.0.17) (2026-12-07)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([7b40de5](https://github.com/maevsi/stack/commit/7b40de50475a0159469d56487924dea71c196029))
+
+## [24.0.16](https://github.com/maevsi/stack/compare/24.0.15...24.0.16) (2026-12-05)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v23.0.1 ([7348b3e](https://github.com/maevsi/stack/commit/7348b3e130d4d42b155008a55c25d5adbe02f992))
+
+## [24.0.15](https://github.com/maevsi/stack/compare/24.0.14...24.0.15) (2026-12-05)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v23 ([a395939](https://github.com/maevsi/stack/commit/a39593928474902af42deabd754344b9bdee122c))
+* **deps:** update maevsi images ([d440b5d](https://github.com/maevsi/stack/commit/d440b5d75d567ce73d757fbf1628b43268d7d4fe))
+
+## [24.0.14](https://github.com/maevsi/stack/compare/24.0.13...24.0.14) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v22 ([24d9a1f](https://github.com/maevsi/stack/commit/24d9a1f7ac2320e96714fd3ceee3242fdbcbdae0))
+
+## [24.0.13](https://github.com/maevsi/stack/compare/24.0.12...24.0.13) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v21.10.0 ([6c84064](https://github.com/maevsi/stack/commit/6c840643fd7212a1fe198bfc927c6a1feed83913))
+
+## [24.0.12](https://github.com/maevsi/stack/compare/24.0.11...24.0.12) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([c672d3c](https://github.com/maevsi/stack/commit/c672d3c7314eb9fb484ce1dc71aacf84c408d14c))
+
+## [24.0.11](https://github.com/maevsi/stack/compare/24.0.10...24.0.11) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v21.8.0 ([63b9c6f](https://github.com/maevsi/stack/commit/63b9c6f15a73f85dfd5ec8ba1dbe70cf20d23bd8))
+
+## [24.0.10](https://github.com/maevsi/stack/compare/24.0.9...24.0.10) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v21.7.0 ([ab20e7c](https://github.com/maevsi/stack/commit/ab20e7c3bb15c8d927d910b1bb647a8f42e047de))
+
+## [24.0.9](https://github.com/maevsi/stack/compare/24.0.8...24.0.9) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v21.6.0 ([7ab26be](https://github.com/maevsi/stack/commit/7ab26beee15807b817dda4207acf93ed6f15ac95))
+
+## [24.0.8](https://github.com/maevsi/stack/compare/24.0.7...24.0.8) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v21.5.0 ([6e8fd9a](https://github.com/maevsi/stack/commit/6e8fd9ae775363b8d9c0c92fb36e80cbc4219d6f))
+
+## [24.0.7](https://github.com/maevsi/stack/compare/24.0.6...24.0.7) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([711ba13](https://github.com/maevsi/stack/commit/711ba13ed2b2dd0ed504f87e94c38541fcbec322))
+
+## [24.0.6](https://github.com/maevsi/stack/compare/24.0.5...24.0.6) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v21.3.4 ([d9bf850](https://github.com/maevsi/stack/commit/d9bf850e5923a33dd2e86849736c81a40f990900))
+
+## [24.0.5](https://github.com/maevsi/stack/compare/24.0.4...24.0.5) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([e3d147a](https://github.com/maevsi/stack/commit/e3d147aa65c12d7a5e76b9360e7b2859c957acb1))
+
+## [24.0.4](https://github.com/maevsi/stack/compare/24.0.3...24.0.4) (2026-12-03)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v21.1.6 ([654ba7a](https://github.com/maevsi/stack/commit/654ba7a88de24b4d36919c9d731cbfd31db33006))
+
+## [24.0.3](https://github.com/maevsi/stack/compare/24.0.2...24.0.3) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v21.1.4 ([e87bd32](https://github.com/maevsi/stack/commit/e87bd321e5c69400f87ae9231394a7aea80e0ab8))
+
+## [24.0.2](https://github.com/maevsi/stack/compare/24.0.1...24.0.2) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v21.1.2 ([8565d6a](https://github.com/maevsi/stack/commit/8565d6a74d004668045aa64720e7fa5e3146e794))
+
+## [24.0.1](https://github.com/maevsi/stack/compare/24.0.0...24.0.1) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v21.1.1 ([d4843e0](https://github.com/maevsi/stack/commit/d4843e002d334f93383ba41e2d2a6240d802c02d))
+
+## [24.0.0](https://github.com/maevsi/stack/compare/23.1.10...24.0.0) (2026-12-02)
+
+### ⚠ BREAKING CHANGES
+
+* **vibetype:** upgrade to v21 (#392)
+* **sqitch:** upgrade to v15 (#391)
+
+### Features
+
+* **sqitch:** upgrade to v15 ([#391](https://github.com/maevsi/stack/issues/391)) ([d2459ab](https://github.com/maevsi/stack/commit/d2459ab7525b0d1d82104350b25856e1be5a3267))
+* **vibetype:** upgrade to v21 ([#392](https://github.com/maevsi/stack/issues/392)) ([55f5bee](https://github.com/maevsi/stack/commit/55f5bee180d3aba78cf56da6c78722d0904b3a0a))
+
+## [24.0.0-beta.1](https://github.com/maevsi/stack/compare/23.1.10...24.0.0-beta.1) (2026-12-02)
+
+### ⚠ BREAKING CHANGES
+
+* **vibetype:** upgrade to v21 (#392)
+* **sqitch:** upgrade to v15 (#391)
+
+### Features
+
+* **sqitch:** upgrade to v15 ([#391](https://github.com/maevsi/stack/issues/391)) ([d2459ab](https://github.com/maevsi/stack/commit/d2459ab7525b0d1d82104350b25856e1be5a3267))
+* **vibetype:** upgrade to v21 ([#392](https://github.com/maevsi/stack/issues/392)) ([55f5bee](https://github.com/maevsi/stack/commit/55f5bee180d3aba78cf56da6c78722d0904b3a0a))
+
+## [23.1.10](https://github.com/maevsi/stack/compare/23.1.9...23.1.10) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([7a4de78](https://github.com/maevsi/stack/commit/7a4de78d5464e9205846155a076331d67adf0341))
+
+## [23.1.9](https://github.com/maevsi/stack/compare/23.1.8...23.1.9) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v20.3.0 ([a51a5c6](https://github.com/maevsi/stack/commit/a51a5c649b40c1d7dc91a6903d71f9baca702660))
+
+## [23.1.8](https://github.com/maevsi/stack/compare/23.1.7...23.1.8) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([101e4aa](https://github.com/maevsi/stack/commit/101e4aa6ecfd739695fd5ad4f8b649e2151ee5db))
+
+## [23.1.7](https://github.com/maevsi/stack/compare/23.1.6...23.1.7) (2026-12-01)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v20.1.0 ([c70c949](https://github.com/maevsi/stack/commit/c70c949f932a742a30023f0e56c3643f96e2bf78))
+
+## [23.1.6](https://github.com/maevsi/stack/compare/23.1.5...23.1.6) (2026-12-01)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v20.0.4 ([fda7ee0](https://github.com/maevsi/stack/commit/fda7ee01a355c8af3bea72ed9216f708981c6fbe))
+
+## [23.1.5](https://github.com/maevsi/stack/compare/23.1.4...23.1.5) (2026-12-01)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v20.0.0 ([4a68817](https://github.com/maevsi/stack/commit/4a688176c6734579d92722105077dfd591c61202))
+
+## [23.1.4](https://github.com/maevsi/stack/compare/23.1.3...23.1.4) (2026-12-01)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/postgraphile docker tag to v3.7.0 ([ef7d7d5](https://github.com/maevsi/stack/commit/ef7d7d56cb5e31cb9df44f847d389742b6f02e9a))
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v20.0.0-beta.2 ([9f7111b](https://github.com/maevsi/stack/commit/9f7111bd06b36e86041d201c96de99da396574ca))
+
+## [23.1.3](https://github.com/maevsi/stack/compare/23.1.2...23.1.3) (2026-12-01)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([127fe2e](https://github.com/maevsi/stack/commit/127fe2e3f6430693dae230e2dc879b2a3eeb1ac7))
+
+## [23.1.2](https://github.com/maevsi/stack/compare/23.1.1...23.1.2) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v18.2.0 ([964fcf8](https://github.com/maevsi/stack/commit/964fcf8fdce63384eb79ae1406e426608919cff9))
+
+## [23.1.1](https://github.com/maevsi/stack/compare/23.1.0...23.1.1) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([a53c62a](https://github.com/maevsi/stack/commit/a53c62ab8cf09d21001f13786db46e3f68f3fa67))
+
+## [23.1.0](https://github.com/maevsi/stack/compare/23.0.0...23.1.0) (2026-11-30)
+
+### Features
+
+* **reccoom:** keep the data in the main database ([da66f36](https://github.com/maevsi/stack/commit/da66f3618f262f3f0cfb00f99beec47450c888f0))
+
+## [23.0.0](https://github.com/maevsi/stack/compare/22.2.12...23.0.0) (2026-11-30)
+
+### ⚠ BREAKING CHANGES
+
+* **reccoom:** upgrade to v0.25
+* **vibetype:** upgrade to v18
+* **postgres:** upgrade to v19
+* **sqitch:** upgrade to v14
+* **postgres:** use the vibetype image for both databases (#366)
+
+### Features
+
+* **postgres:** upgrade to v19 ([c81a7a2](https://github.com/maevsi/stack/commit/c81a7a2759f459e07ad867047f24facf84a17fb7))
+* **postgres:** use the vibetype image for both databases ([#366](https://github.com/maevsi/stack/issues/366)) ([2864f48](https://github.com/maevsi/stack/commit/2864f489686aff178d7a8c8888365e15e1f57a64))
+* **reccoom:** upgrade to v0.25 ([471fc1e](https://github.com/maevsi/stack/commit/471fc1e0f3a903a6f6b722973475c4f3a7b14a81))
+* **sqitch:** upgrade to v14 ([e24f179](https://github.com/maevsi/stack/commit/e24f1793e729a690b6e4b2ae271a06604988a1c2))
+* **vibetype:** upgrade to v18 ([b858c33](https://github.com/maevsi/stack/commit/b858c33a2889883a6237d551a3a9d38ad894da55))
+
+## [23.0.0-beta.5](https://github.com/maevsi/stack/compare/23.0.0-beta.4...23.0.0-beta.5) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([4353d40](https://github.com/maevsi/stack/commit/4353d408772d2b449b92cce78ab5901c3ab4b820))
+* **deps:** update maevsi images ([41059f7](https://github.com/maevsi/stack/commit/41059f7a63523c638a3393f4d111c0557a4a5b4b))
+
+## [23.0.0-beta.4](https://github.com/maevsi/stack/compare/23.0.0-beta.3...23.0.0-beta.4) (2026-11-30)
+
+### ⚠ BREAKING CHANGES
+
+* **reccoom:** upgrade to v0.25
+* **vibetype:** upgrade to v18
+* **postgres:** upgrade to v19
+* **sqitch:** upgrade to v14
+
+### Features
+
+* **postgres:** upgrade to v19 ([c81a7a2](https://github.com/maevsi/stack/commit/c81a7a2759f459e07ad867047f24facf84a17fb7))
+* **reccoom:** upgrade to v0.25 ([471fc1e](https://github.com/maevsi/stack/commit/471fc1e0f3a903a6f6b722973475c4f3a7b14a81))
+* **sqitch:** upgrade to v14 ([e24f179](https://github.com/maevsi/stack/commit/e24f1793e729a690b6e4b2ae271a06604988a1c2))
+* **vibetype:** upgrade to v18 ([b858c33](https://github.com/maevsi/stack/commit/b858c33a2889883a6237d551a3a9d38ad894da55))
+
+## [23.0.0-beta.3](https://github.com/maevsi/stack/compare/23.0.0-beta.2...23.0.0-beta.3) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.67.0 ([eb906c5](https://github.com/maevsi/stack/commit/eb906c5bc35490472a85a1f4d23c63b14fa93e93))
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.68.0 ([6b0ef07](https://github.com/maevsi/stack/commit/6b0ef07eb35393de848f5a88bd3cac7d67a1e84f))
+* **deps:** update ghcr.io/maevsi/vibetype:17.67.0 docker digest to bb9f4a9 ([a4b882c](https://github.com/maevsi/stack/commit/a4b882c37a479219ad82990290d7d7d3046242e6))
+* **deps:** update maevsi images ([ada7489](https://github.com/maevsi/stack/commit/ada7489e43d00797322269674a02c09e7f32c9cc))
+
+## [23.0.0-beta.2](https://github.com/maevsi/stack/compare/23.0.0-beta.1...23.0.0-beta.2) (2026-11-28)
+
+### Features
+
+* **postgraphile:** pass the openai api key ([#369](https://github.com/maevsi/stack/issues/369)) ([adae197](https://github.com/maevsi/stack/commit/adae1976ef481c202cc64c92086a4623ad893d44))
+* **zammad:** remove backup service ([#375](https://github.com/maevsi/stack/issues/375)) ([dd1ad0e](https://github.com/maevsi/stack/commit/dd1ad0ed2dacb337fc372567831d56ca49ec3aec))
+
+### Bug Fixes
+
+* **compose:** forward stop signals to setup jobs ([#368](https://github.com/maevsi/stack/issues/368)) ([215cb15](https://github.com/maevsi/stack/commit/215cb15920b6aa5aeffb92b07e323b79733ad1ed))
+* **deps:** update all non-major dependencies ([24c2d19](https://github.com/maevsi/stack/commit/24c2d19cd8fd5734db9038e7383b23633a77c073))
+* **deps:** update all non-major dependencies ([6adc6d0](https://github.com/maevsi/stack/commit/6adc6d0f9384da5539e32ce659e698adf6571654))
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.60.0 ([fc3b8b6](https://github.com/maevsi/stack/commit/fc3b8b6e6c62c1cdc753adff2e9f4bc2384b0c72))
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.61.2 ([fc7d8b5](https://github.com/maevsi/stack/commit/fc7d8b5f9b60f209be5fc10de004f032ffa43361))
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.61.5 ([7d7836e](https://github.com/maevsi/stack/commit/7d7836e9e49c3f400f46c950f67c3919c49ed0ec))
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.62.0 ([4daa248](https://github.com/maevsi/stack/commit/4daa248717eab33c12e6bd8daf9b2b5904281576))
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.64.0 ([ce770ef](https://github.com/maevsi/stack/commit/ce770ef5bdfd2340d18a86ae5eb5c5ae1ae2a186))
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.66.0 ([c33a49c](https://github.com/maevsi/stack/commit/c33a49c5ceb8cc8efba417002acf95e5b84b950e))
+* **deps:** update maevsi images ([4f55931](https://github.com/maevsi/stack/commit/4f5593154589def22244103cd2e1087f2878f050))
+* **deps:** update maevsi images ([1166ab2](https://github.com/maevsi/stack/commit/1166ab2363d1f1268eb1077a20b1d8d3f787f9cb))
+* **deps:** update maevsi images ([8847fbe](https://github.com/maevsi/stack/commit/8847fbecf593d480ba91ab27cbeaf1a694684a3e))
+* **images:** replace digests that no longer resolve ([#367](https://github.com/maevsi/stack/issues/367)) ([9e4b3bd](https://github.com/maevsi/stack/commit/9e4b3bd85a66bff065ead542ee2859ab486495bd))
+
+## [23.0.0-beta.1](https://github.com/maevsi/stack/compare/22.0.2...23.0.0-beta.1) (2026-11-20)
+
+### ⚠ BREAKING CHANGES
+
+* **postgres:** use the vibetype image for both databases (#366)
+
+### Features
+
+* **postgres:** use the vibetype image for both databases ([#366](https://github.com/maevsi/stack/issues/366)) ([2864f48](https://github.com/maevsi/stack/commit/2864f489686aff178d7a8c8888365e15e1f57a64))
+
+## [22.2.12](https://github.com/maevsi/stack/compare/22.2.11...22.2.12) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([41059f7](https://github.com/maevsi/stack/commit/41059f7a63523c638a3393f4d111c0557a4a5b4b))
+
+## [22.2.11](https://github.com/maevsi/stack/compare/22.2.10...22.2.11) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([4353d40](https://github.com/maevsi/stack/commit/4353d408772d2b449b92cce78ab5901c3ab4b820))
+
+## [22.2.10](https://github.com/maevsi/stack/compare/22.2.9...22.2.10) (2026-11-29)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.68.0 ([6b0ef07](https://github.com/maevsi/stack/commit/6b0ef07eb35393de848f5a88bd3cac7d67a1e84f))
+
+## [22.2.9](https://github.com/maevsi/stack/compare/22.2.8...22.2.9) (2026-11-28)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype:17.67.0 docker digest to bb9f4a9 ([a4b882c](https://github.com/maevsi/stack/commit/a4b882c37a479219ad82990290d7d7d3046242e6))
+
+## [22.2.8](https://github.com/maevsi/stack/compare/22.2.7...22.2.8) (2026-11-28)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([ada7489](https://github.com/maevsi/stack/commit/ada7489e43d00797322269674a02c09e7f32c9cc))
+
+## [22.2.7](https://github.com/maevsi/stack/compare/22.2.6...22.2.7) (2026-11-28)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.67.0 ([eb906c5](https://github.com/maevsi/stack/commit/eb906c5bc35490472a85a1f4d23c63b14fa93e93))
+
+## [22.2.6](https://github.com/maevsi/stack/compare/22.2.5...22.2.6) (2026-11-28)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.66.0 ([c33a49c](https://github.com/maevsi/stack/commit/c33a49c5ceb8cc8efba417002acf95e5b84b950e))
+
+## [22.2.5](https://github.com/maevsi/stack/compare/22.2.4...22.2.5) (2026-11-27)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.64.0 ([ce770ef](https://github.com/maevsi/stack/commit/ce770ef5bdfd2340d18a86ae5eb5c5ae1ae2a186))
+
+## [22.2.4](https://github.com/maevsi/stack/compare/22.2.3...22.2.4) (2026-11-27)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.62.0 ([4daa248](https://github.com/maevsi/stack/commit/4daa248717eab33c12e6bd8daf9b2b5904281576))
+
+## [22.2.3](https://github.com/maevsi/stack/compare/22.2.2...22.2.3) (2026-11-27)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.61.5 ([7d7836e](https://github.com/maevsi/stack/commit/7d7836e9e49c3f400f46c950f67c3919c49ed0ec))
+
+## [22.2.2](https://github.com/maevsi/stack/compare/22.2.1...22.2.2) (2026-11-26)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([4f55931](https://github.com/maevsi/stack/commit/4f5593154589def22244103cd2e1087f2878f050))
+
+## [22.2.1](https://github.com/maevsi/stack/compare/22.2.0...22.2.1) (2026-11-25)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.61.2 ([fc7d8b5](https://github.com/maevsi/stack/commit/fc7d8b5f9b60f209be5fc10de004f032ffa43361))
+
+## [22.2.0](https://github.com/maevsi/stack/compare/22.1.4...22.2.0) (2026-11-25)
+
+### Features
+
+* **zammad:** remove backup service ([#375](https://github.com/maevsi/stack/issues/375)) ([dd1ad0e](https://github.com/maevsi/stack/commit/dd1ad0ed2dacb337fc372567831d56ca49ec3aec))
+
+## [22.1.4](https://github.com/maevsi/stack/compare/22.1.3...22.1.4) (2026-11-25)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([1166ab2](https://github.com/maevsi/stack/commit/1166ab2363d1f1268eb1077a20b1d8d3f787f9cb))
+
+## [22.1.3](https://github.com/maevsi/stack/compare/22.1.2...22.1.3) (2026-11-25)
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/maevsi/vibetype docker tag to v17.60.0 ([fc3b8b6](https://github.com/maevsi/stack/commit/fc3b8b6e6c62c1cdc753adff2e9f4bc2384b0c72))
+
+## [22.1.2](https://github.com/maevsi/stack/compare/22.1.1...22.1.2) (2026-11-25)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([8847fbe](https://github.com/maevsi/stack/commit/8847fbecf593d480ba91ab27cbeaf1a694684a3e))
+
+## [22.1.1](https://github.com/maevsi/stack/compare/22.1.0...22.1.1) (2026-11-24)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([24c2d19](https://github.com/maevsi/stack/commit/24c2d19cd8fd5734db9038e7383b23633a77c073))
+
+## [22.1.0](https://github.com/maevsi/stack/compare/22.0.5...22.1.0) (2026-11-22)
+
+### Features
+
+* **postgraphile:** pass the openai api key ([#369](https://github.com/maevsi/stack/issues/369)) ([adae197](https://github.com/maevsi/stack/commit/adae1976ef481c202cc64c92086a4623ad893d44))
+
+## [22.0.5](https://github.com/maevsi/stack/compare/22.0.4...22.0.5) (2026-11-22)
+
+### Bug Fixes
+
+* **compose:** forward stop signals to setup jobs ([#368](https://github.com/maevsi/stack/issues/368)) ([215cb15](https://github.com/maevsi/stack/commit/215cb15920b6aa5aeffb92b07e323b79733ad1ed))
+
 ## [22.0.4](https://github.com/maevsi/stack/compare/22.0.3...22.0.4) (2026-11-22)
 
 ### Bug Fixes

@@ -19,7 +19,7 @@ x-zammad-service:
     POSTGRESQL_HOST: postgres
     POSTGRESQL_OPTIONS: ?pool=50
     REDIS_URL: redis://redis:6379
-  image: ghcr.io/zammad/zammad:7.2.3-0017@sha256:5ca0884d5a2ac659210140232b4f4d9da6081ad91410c9edae871b1e86684136
+  image: ghcr.io/zammad/zammad:7.3.1-0033@sha256:4c24b5c70cf205fc235817cab5cc5e19db696f4fc4b980f68636a1589852b1b2
   secrets:
     - source: elasticsearch-password
       target: /run/environment-variables/ELASTICSEARCH_PASS
@@ -33,14 +33,6 @@ configs:
   zammad-docker-entrypoint-bf26d9ee:
     file: ./configurations/docker-entrypoint.sh
 services:
-  zammad-backup:
-    # You cannot access the helpdesk backup service via a web interface.
-    <<: *zammad-service
-    command: ["zammad-backup"]
-    user: 0:0
-    volumes:
-      - zammad-backup-data:/var/tmp/zammad
-      - zammad-data:/opt/zammad/storage:ro
   zammad-init:
     # You cannot access the helpdesk initialization service via a web interface.
     <<: *zammad-service
@@ -92,9 +84,7 @@ services:
     <<: *zammad-service
     command: ["zammad-websocket"]
 volumes:
-  zammad-backup-data:
-    # The helpdesk backup's data.
-    {}
+  # Keep this volume even while attachments are stored in the database, which is the default: if the storage backend is switched to the filesystem without it, attachments are written into the container and lost on its next restart.
   zammad-data:
     # The helpdesk's data.
     {}

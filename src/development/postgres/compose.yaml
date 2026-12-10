@@ -47,7 +47,7 @@ secrets:
 services:
   postgres:
     # You can access the database via `adminer`.
-    command: -c vibetype.jwt_expiry_duration='1 month' -c wal_level=logical -c max_slot_wal_keep_size=1GB
+    command: -c vibetype.jwt_expiry_duration='1 month' -c wal_level=logical -c max_slot_wal_keep_size=1GB -c tcp_keepalives_idle=600 -c tcp_keepalives_interval=30 -c tcp_keepalives_count=10 # keepalives refresh Swarm's IPVS entry, which silently drops a connection idle for 900 seconds (https://github.com/moby/moby/issues/31208), like PostGraphile's watch connection that receives schema changes
     deploy:
       labels:
         - dargstack.profiles=default,analytics,event-streaming,recommendation,zammad
@@ -61,18 +61,13 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-    image: postgis/postgis:18-3.7-alpine@sha256:e1a18d273904ee86646d6d1379f318f74864a017b5aad710ed14a692212651cb
+    image: ghcr.io/maevsi/postgres:2.0.2@sha256:c065021e6545f698b0f78379a7869accf66cf85cc5a737a24662b97d61d92969
     ports: # dargstack:dev-only
       - 5432:5432 # dargstack:dev-only
     secrets:
       - postgres-db
       - postgres-password
       - postgres-user
-    # sysctls:
-    #   # Prevent Docker Swarm from killing connections (https://github.com/moby/moby/issues/31208)
-    #   - net.ipv4.tcp_keepalive_time=600
-    #   - net.ipv4.tcp_keepalive_intvl=30
-    #   - net.ipv4.tcp_keepalive_probes=10
     volumes:
       - postgres-data:/var/lib/postgresql/
 volumes:
@@ -80,11 +75,6 @@ volumes:
     # The database's data.
     {}
 x-dargstack:
-  platform:
-    darwin:
-      services:
-        postgres:
-          image: imresamu/postgis:18-3.6-alpine@sha256:f1f6a9fcccf493fa958e54cca5ad9be964ca7f6f4d2cd9cf24194bfd21ef862d
   secrets:
     postgres-db:
       type: wordlist_word

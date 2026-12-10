@@ -20,7 +20,7 @@ Services: debezium, debezium-postgres-connector, postgres, redpanda, redpanda-cl
 
 ### recommendation
 
-Services: postgres, reccoom, reccoom-consumer, reccoom-migration, reccoom-postgres, sqitch, traefik
+Services: postgres, reccoom, reccoom-consumer, reccoom-migration, sqitch, traefik
 
 ### upload
 
@@ -28,7 +28,7 @@ Services: minio, traefik, tusd, vibetype
 
 ### zammad
 
-Services: elasticsearch, memcached, postgres, redis, sqitch, traefik, zammad-backup, zammad-init, zammad-nginx, zammad-railsserver, zammad-scheduler, zammad-websocket
+Services: elasticsearch, memcached, postgres, redis, sqitch, traefik, zammad-init, zammad-nginx, zammad-railsserver, zammad-scheduler, zammad-websocket
 
 ## Services
 
@@ -136,10 +136,6 @@ You can track the recommender's event streaming consumer using `redpanda-console
 
 You cannot access the recommender's database migration service directly.
 
-### reccoom-postgres
-
-You can access reccoom's database via `adminer`.
-
 ### redis
 
 You cannot access the caching system via a web interface.
@@ -179,10 +175,6 @@ You can access the upload service at [tusd.app.localhost](https://tusd.app.local
 ### vibetype
 
 You can access the main project's frontend at [app.localhost](https://app.localhost/).
-
-### zammad-backup
-
-You cannot access the helpdesk backup service via a web interface.
 
 ### zammad-init
 

@@ -28,7 +28,7 @@ services:
       timeout: 5s
       start_period: 90s
       retries: 3
-    image: ghcr.io/leinardi/swarm-scheduler-exporter:v3.1.0@sha256:9ef395c7a79edba0532323a55b2a653dc92a73f1e009321944800ec6e89b1163
+    image: ghcr.io/leinardi/swarm-scheduler-exporter:v3.2.1@sha256:fbbb2c9a16e71d1d6a33a295dd0712e329016e62cd4d2b16c075424a7da5af0c
     logging:
       driver: json-file
       options:
