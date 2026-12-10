@@ -1,4 +1,6 @@
 configs:
+  redpanda-cluster-config-90013f13:
+    file: ./configurations/cluster-config.sh
   redpanda-console-config-68cdad34:
     file: ./configurations/config.yaml
 services:
@@ -36,6 +38,10 @@ services:
   redpanda-cluster-config:
     # The broker's one-shot task for adjusting its cluster configuration after startup.
     command: /entrypoint.sh
+    configs:
+      - source: redpanda-cluster-config-90013f13
+        target: /entrypoint.sh
+        mode: "0444"
     deploy:
       labels:
         - dargstack.profiles=event-streaming
@@ -45,8 +51,6 @@ services:
     entrypoint: sh
     image: curlimages/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93
     init: true # forwards stop signals, as the waiting `sh` on PID 1 ignores them
-    volumes:
-      - ./configurations/cluster-config.sh:/entrypoint.sh:ro
   redpanda-console:
     # You can access the event streaming platform's ui at [redpanda.app.localhost](https://redpanda.app.localhost/).
     configs:
