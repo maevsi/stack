@@ -1,3 +1,9 @@
+## [24.1.2](https://github.com/maevsi/stack/compare/24.1.1...24.1.2) (2026-12-10)
+
+### Bug Fixes
+
+* **jobber:** skip unfinished dumps when uploading backups ([#406](https://github.com/maevsi/stack/issues/406)) ([f1c11ca](https://github.com/maevsi/stack/commit/f1c11cac58c4e0e22b43da1b4eeb234b36c86e4a))
+
 ## [24.1.1](https://github.com/maevsi/stack/compare/24.1.0...24.1.1) (2026-12-10)
 
 ### Bug Fixes
