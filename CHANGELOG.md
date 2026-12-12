@@ -1,3 +1,9 @@
+## [24.2.0](https://github.com/maevsi/stack/compare/24.1.3...24.2.0) (2026-12-12)
+
+### Features
+
+* **vibetype:** configure the email notification topic ([#407](https://github.com/maevsi/stack/issues/407)) ([e22db81](https://github.com/maevsi/stack/commit/e22db81b44f6ef5f37d41bb346ea7666a6e1d28d))
+
 ## [24.1.3](https://github.com/maevsi/stack/compare/24.1.2...24.1.3) (2026-12-11)
 
 ### Bug Fixes
