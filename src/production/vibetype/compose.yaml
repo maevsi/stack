@@ -14,6 +14,7 @@ services:
         order: start-first
     environment:
       NUXT_PUBLIC_SENTRY_ENABLED: "true"
+      NUXT_VIBETYPE_EMAIL_SNS_TOPIC_ARN: ${VIBETYPE_NUXT_VIBETYPE_EMAIL_SNS_TOPIC_ARN}
     image: ghcr.io/maevsi/vibetype:24.0.6@sha256:38efab94f95ab2bb34427c9d930f999fbe6a8cfcbb4511142733af6b9025e885
     logging:
       driver: json-file
