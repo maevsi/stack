@@ -61,7 +61,7 @@ services:
       interval: 5m
       start_interval: 5s
       start_period: 1m
-    image: ghcr.io/maevsi/postgres:2.0.3@sha256:ac3685b36844eb1ce22f1bf3b0ad854fd82e21e9795c433723417ccb68b0d221
+    image: ghcr.io/maevsi/postgres:2.0.4@sha256:f19778b32d15d8a9bbe12583b4a965cb9ac6b71ff4a10b5277c8187c8f7fa0c1
     logging:
       driver: json-file
       options:
