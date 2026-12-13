@@ -139,6 +139,51 @@ Ten failures in a row are only reached after waiting through the throttle's grow
 - **Summary annotation**: "An account or unknown identifier failed to sign in at least 10 times in a row, which suggests its password is being guessed."
 - **Contact point**: `Discord`
 
+### Alert rule: updates pending
+
+Add under **Alerting → Alert rules → New alert rule**, in the `Infrastructure` folder.
+
+This catches a node whose automatic updates stopped installing, or whose packages come from a source that they do not cover.
+It needs the update metrics from [`multi-node.md`](multi-node.md#update-metrics).
+
+- **Query (A)**, on the Prometheus datasource: `sum by (instance) (apt_upgrades_pending)`
+- **Reduce (B)**: last of A
+- **Threshold (C)**: B is above 0, this is the alert condition
+- **Evaluation**: every `5m`, for `2d`, group `Maintenance`, repeat every 1 day
+- **No data / error state**: `OK` / `Error`
+- **Summary annotation**: "A node has had package upgrades pending for two days, so its automatic updates are not installing them."
+- **Contact point**: `Discord`
+
+### Alert rule: reboot pending
+
+Add under **Alerting → Alert rules → New alert rule**, in the `Infrastructure` folder.
+
+This catches a node that installed an update needing a reboot, such as a new kernel, but did not reboot into it.
+It needs the update metrics from [`multi-node.md`](multi-node.md#update-metrics).
+
+- **Query (A)**, on the Prometheus datasource: `max by (instance) (node_reboot_required)`
+- **Reduce (B)**: last of A
+- **Threshold (C)**: B is above 0, this is the alert condition
+- **Evaluation**: every `5m`, for `2d`, group `Maintenance`, repeat every 1 day
+- **No data / error state**: `OK` / `Error`
+- **Summary annotation**: "A node has needed a reboot for two days, so it still runs code that an update replaced."
+- **Contact point**: `Discord`
+
+### Alert rule: package lists stale
+
+Add under **Alerting → Alert rules → New alert rule**, in the `Infrastructure` folder.
+
+This catches a node that stopped refreshing its package lists, which hides pending upgrades from the rule above.
+Without any update metrics at all, it fires as well.
+
+- **Query (A)**, on the Prometheus datasource: `time() - max by (instance) (apt_package_cache_timestamp_seconds)`
+- **Reduce (B)**: last of A
+- **Threshold (C)**: B is above 172800, this is the alert condition
+- **Evaluation**: every `5m`, for `1h`, group `Maintenance`, repeat every 1 day
+- **No data / error state**: `Alerting` / `Error`
+- **Summary annotation**: "A node has not refreshed its package lists for two days, so new updates are neither installed nor reported."
+- **Contact point**: `Discord`
+
 ## Dashboards
 
 Add under **Dashboards → New → Import**.
