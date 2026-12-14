@@ -1,5 +1,8 @@
 services:
   node-exporter:
+    command:
+      - (( append ))
+      - --collector.textfile.directory=/rootfs/var/lib/prometheus/node-exporter
     deploy:
       update_config:
         order: start-first

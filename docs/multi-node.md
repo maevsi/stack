@@ -159,3 +159,18 @@ Docker never updates an existing network's options on deploy, so changing that v
 Getting it wrong does not look like a network fault.
 Health checks and small requests keep succeeding while large payloads stall, which reads as an application bug for as long as anyone is willing to chase it.
 A multi-megabyte transfer between containers on different nodes settles it, where a health check would not.
+
+### Update metrics
+
+`node-exporter` reads the text file metrics that Debian's `prometheus-node-exporter-collectors` package writes to `/var/lib/prometheus/node-exporter` every 15 minutes.
+They report pending upgrades, a required reboot, and when the package lists were last refreshed, which the update alert rules in [`grafana.md`](grafana.md) evaluate.
+Create the directory before installing the package, which neither creates it nor waits for it before its first run.
+The package also enables collectors for hardware that cloud servers lack, so turn those off:
+
+```sh
+sudo install -d /var/lib/prometheus/node-exporter
+sudo apt install --no-install-recommends prometheus-node-exporter-collectors
+sudo systemctl disable --now prometheus-node-exporter-{ipmitool-sensor,mellanox-hca-temp,nvme,smartmon}.timer
+```
+
+A node without the package still runs `node-exporter`, it only reports `node_textfile_scrape_error` and none of the update metrics.
