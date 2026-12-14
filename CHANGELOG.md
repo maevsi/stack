@@ -1,3 +1,9 @@
+## [24.3.0](https://github.com/maevsi/stack/compare/24.2.2...24.3.0) (2026-12-14)
+
+### Features
+
+* **node-exporter:** collect apt metrics ([#410](https://github.com/maevsi/stack/issues/410)) ([06fa40e](https://github.com/maevsi/stack/commit/06fa40e99b4ad52e85bff56f9419bd61c6dd1af8))
+
 ## [24.2.2](https://github.com/maevsi/stack/compare/24.2.1...24.2.2) (2026-12-13)
 
 ### Bug Fixes
