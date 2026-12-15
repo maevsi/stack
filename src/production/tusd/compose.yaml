@@ -5,7 +5,11 @@ services:
         - (( append ))
         - traefik.http.routers.tusd.middlewares=redirectscheme,tusd-cors
         - traefik.http.routers.tusd-secure.tls.certresolver=default
+      rollback_config:
+        order: start-first
       update_config:
+        failure_action: rollback
+        monitor: 30s
         order: start-first
     logging:
       driver: json-file

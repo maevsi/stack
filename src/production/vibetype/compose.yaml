@@ -13,7 +13,11 @@ services:
       placement:
         max_replicas_per_node: 1
       replicas: 2
+      rollback_config:
+        order: stop-first
       update_config:
+        failure_action: rollback
+        monitor: 30s
         # The scheduler counts the replica being replaced against the per-node limit, so a `start-first` update could never place its new task.
         order: stop-first
     environment:

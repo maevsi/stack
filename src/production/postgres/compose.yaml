@@ -8,7 +8,11 @@ services:
       placement:
         constraints:
           - node.labels.vibetype.storage == true
+      rollback_config:
+        order: stop-first
       update_config:
+        failure_action: rollback
+        monitor: 30s
         order: stop-first
     logging:
       driver: json-file
@@ -21,7 +25,11 @@ services:
       placement:
         constraints:
           - node.labels.vibetype.storage == true
+      rollback_config:
+        order: stop-first
       update_config:
+        failure_action: rollback
+        monitor: 30s
         order: stop-first
     entrypoint:
       - sh

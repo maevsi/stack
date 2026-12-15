@@ -9,7 +9,11 @@ services:
     deploy:
       labels:
         - dargstack.profiles=default
+      rollback_config:
+        order: start-first
       update_config:
+        failure_action: rollback
+        monitor: 30s
         order: start-first
     environment:
       # The metrics server binds to the loopback interface because nothing outside the container reads it.

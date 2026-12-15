@@ -16,7 +16,11 @@ services:
           memory: 128m
         reservations:
           memory: 64m
+      rollback_config:
+        order: start-first
       update_config:
+        failure_action: rollback
+        monitor: 30s
         order: start-first
     environment:
       # The exporter reads the Docker API through the allowlisted socket proxy instead of the socket itself.
