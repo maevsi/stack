@@ -1,3 +1,9 @@
+## [24.4.2](https://github.com/maevsi/stack/compare/24.4.1...24.4.2) (2026-12-15)
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([95ade44](https://github.com/maevsi/stack/commit/95ade4465f60cd983224237219286d5a3c343e6b))
+
 ## [24.4.1](https://github.com/maevsi/stack/compare/24.4.0...24.4.1) (2026-12-15)
 
 ### Bug Fixes
