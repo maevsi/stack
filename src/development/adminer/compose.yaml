@@ -26,6 +26,7 @@ services:
         - traefik.http.routers.adminer-secure.rule=Host(`adminer.${STACK_DOMAIN}`)
         - traefik.http.routers.adminer-secure.tls.options=mintls13@file # dargstack:dev-only
         - traefik.http.services.adminer.loadbalancer.server.port=8080
+        - traefik.swarm.lbswarm=true
     environment:
       ADMINER_DEFAULT_SERVER: postgres
     healthcheck:

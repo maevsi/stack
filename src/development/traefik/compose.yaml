@@ -6,6 +6,7 @@ services:
       - --entryPoints.web.address=:80
       - --entryPoints.web-secure.address=:443
       - --entryPoints.web-secure.http.encodedCharacters.allowEncodedSlash=true # dargstack:dev-only # required for Nuxt's virtual imports
+      - --entryPoints.web-secure.http.middlewares=retry@swarm # resends a request that never reached its backend, such as one to a task that has just stopped
       - --ping=true
       - --providers.swarm=true
       - --providers.swarm.endpoint=unix:///var/run/docker.sock
@@ -18,6 +19,7 @@ services:
         - dargstack.profiles=default,analytics,event-streaming,recommendation,upload,zammad
         - traefik.enable=true
         - traefik.http.middlewares.redirectscheme.redirectscheme.scheme=https
+        - traefik.http.middlewares.retry.retry.attempts=2
         - traefik.http.routers.traefik.entryPoints=web
         - traefik.http.routers.traefik.middlewares=redirectscheme
         - traefik.http.routers.traefik.rule=Host(`traefik.${STACK_DOMAIN}`)

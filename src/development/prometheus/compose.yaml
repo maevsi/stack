@@ -19,6 +19,7 @@ services:
         - traefik.http.routers.prometheus-secure.rule=Host(`prometheus.${STACK_DOMAIN}`)
         - traefik.http.routers.prometheus-secure.tls.options=mintls13@file # dargstack:dev-only
         - traefik.http.services.prometheus.loadbalancer.server.port=9090
+        - traefik.swarm.lbswarm=true
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9090/-/healthy"]
       interval: 30s

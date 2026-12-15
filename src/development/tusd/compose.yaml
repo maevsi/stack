@@ -19,6 +19,7 @@ services:
         - traefik.http.routers.tusd-secure.rule=Host(`tusd.${STACK_DOMAIN}`) && (Method(`GET`) || Method(`HEAD`) || Method(`OPTIONS`) || Method(`POST`) || Method(`PUT`) || Method(`PATCH`))
         - traefik.http.routers.tusd-secure.tls.options=mintls13@file # dargstack:dev-only
         - traefik.http.services.tusd.loadbalancer.server.port=8080
+        - traefik.swarm.lbswarm=true
     environment:
       AWS_REGION: ${TUSD_REGION}
     healthcheck:

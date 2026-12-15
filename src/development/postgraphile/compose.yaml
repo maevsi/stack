@@ -38,6 +38,7 @@ services:
         - traefik.http.routers.postgraphile-secure-ruru.rule=Host(`postgraphile.${STACK_DOMAIN}`)
         - traefik.http.routers.postgraphile-secure-ruru.tls.options=mintls13@file # dargstack:dev-only
         - traefik.http.services.postgraphile.loadbalancer.server.port=5678
+        - traefik.swarm.lbswarm=true
     # # Use the DEBUG environment variable for extended debugging.
     # environment:
     #   DEBUG: graphile-build:warn,graphile-build-pg:sql

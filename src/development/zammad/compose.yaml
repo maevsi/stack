@@ -59,6 +59,7 @@ services:
         - traefik.http.routers.zammad-secure.rule=Host(`zammad.${STACK_DOMAIN}`)
         - traefik.http.routers.zammad-secure.tls.options=mintls13@file # dargstack:dev-only
         - traefik.http.services.zammad.loadbalancer.server.port=8080
+        - traefik.swarm.lbswarm=true
     healthcheck:
       test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://127.0.0.1:8080/"]
       interval: 30s

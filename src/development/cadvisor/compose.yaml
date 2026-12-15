@@ -12,6 +12,7 @@ services:
         - traefik.http.routers.cadvisor-secure.rule=Host(`cadvisor.${STACK_DOMAIN}`)
         - traefik.http.routers.cadvisor-secure.tls.options=mintls13@file # dargstack:dev-only
         - traefik.http.services.cadvisor.loadbalancer.server.port=8080
+        - traefik.swarm.lbswarm=true
       mode: global
       placement:
         constraints:
