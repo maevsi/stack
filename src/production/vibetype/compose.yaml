@@ -10,8 +10,12 @@ services:
         - traefik.http.routers.vibetype.middlewares=redirectscheme,vibetype-redirectregex
         - traefik.http.routers.vibetype-secure.middlewares=vibetype-ratelimit,vibetype-cors,vibetype-redirectregex
         - traefik.http.routers.vibetype-secure.tls.certresolver=default
+      placement:
+        max_replicas_per_node: 1
+      replicas: 2
       update_config:
-        order: start-first
+        # The scheduler counts the replica being replaced against the per-node limit, so a `start-first` update could never place its new task.
+        order: stop-first
     environment:
       NUXT_PUBLIC_SENTRY_ENABLED: "true"
     image: ghcr.io/maevsi/vibetype:24.1.0@sha256:bf900abc359b6d08601899c042db623154297eeb8122aa17157f0dd04265463c
