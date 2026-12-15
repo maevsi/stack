@@ -1,3 +1,9 @@
+## [24.4.0](https://github.com/maevsi/stack/compare/24.3.2...24.4.0) (2026-12-15)
+
+### Features
+
+* **swarm:** run vibetype and postgraphile on every node ([#412](https://github.com/maevsi/stack/issues/412)) ([bdfd4b0](https://github.com/maevsi/stack/commit/bdfd4b0b19aa54266907517313bce5bd2bac516d))
+
 ## [24.3.2](https://github.com/maevsi/stack/compare/24.3.1...24.3.2) (2026-12-15)
 
 ### Bug Fixes
