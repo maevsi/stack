@@ -1,3 +1,9 @@
+## [24.5.0](https://github.com/maevsi/stack/compare/24.4.2...24.5.0) (2026-12-15)
+
+### Features
+
+* **traefik:** route through swarm's load balancer ([#414](https://github.com/maevsi/stack/issues/414)) ([4cffef8](https://github.com/maevsi/stack/commit/4cffef85f1664ca0cb3505ba44df3379e71a175f))
+
 ## [24.4.2](https://github.com/maevsi/stack/compare/24.4.1...24.4.2) (2026-12-15)
 
 ### Bug Fixes
