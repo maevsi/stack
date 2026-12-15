@@ -1,7 +1,11 @@
 services:
   reccoom:
     deploy:
+      rollback_config:
+        order: start-first
       update_config:
+        failure_action: rollback
+        monitor: 30s
         order: start-first
     environment:
       SENTRY_TRACES_SAMPLE_RATE: "0.1"
@@ -13,7 +17,11 @@ services:
         max-size: 20m
   reccoom-consumer:
     deploy:
+      rollback_config:
+        order: start-first
       update_config:
+        failure_action: rollback
+        monitor: 30s
         order: start-first
     environment:
       SENTRY_TRACES_SAMPLE_RATE: "0.1"

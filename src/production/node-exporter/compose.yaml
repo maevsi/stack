@@ -4,7 +4,11 @@ services:
       - (( append ))
       - --collector.textfile.directory=/rootfs/var/lib/prometheus/node-exporter
     deploy:
+      rollback_config:
+        order: start-first
       update_config:
+        failure_action: rollback
+        monitor: 30s
         order: start-first
     logging:
       driver: json-file

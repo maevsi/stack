@@ -20,7 +20,11 @@ services:
         constraints:
           - (( append ))
           - node.labels.vibetype.storage == true
+      rollback_config:
+        order: start-first
       update_config:
+        failure_action: rollback
+        monitor: 30s
         order: start-first
     environment:
       CF_DNS_API_TOKEN_FILE: /run/secrets/traefik-cf-dns-api-token
@@ -51,7 +55,11 @@ services:
       placement:
         constraints:
           - node.labels.vibetype.storage == true
+      rollback_config:
+        order: stop-first
       update_config:
+        failure_action: rollback
+        monitor: 30s
         order: stop-first
     environment:
       STACK_DOMAIN: ${STACK_DOMAIN}

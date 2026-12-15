@@ -22,7 +22,11 @@ services:
           memory: 64m
         reservations:
           memory: 32m
+      rollback_config:
+        order: start-first
       update_config:
+        failure_action: rollback
+        monitor: 30s
         order: start-first
     env_file:
       - ./configurations/allowlist.env
