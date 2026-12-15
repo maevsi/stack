@@ -3,5 +3,5 @@ services:
     deploy:
       update_config:
         order: stop-first
-    image: ghcr.io/maevsi/sqitch:15.8.2@sha256:afa64ec5acd8e99f383d6197a421ce6c0738794ebf366f5c47181be723a0d760
+    image: ghcr.io/maevsi/sqitch:15.8.3@sha256:e6d530f281b745db67b9f3577e7b64b1a6f81a8e1d324e7361a158bc85bd59cf
     volumes: (( prune ))
