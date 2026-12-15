@@ -1,3 +1,9 @@
+## [24.4.1](https://github.com/maevsi/stack/compare/24.4.0...24.4.1) (2026-12-15)
+
+### Bug Fixes
+
+* **swarm:** roll back failed updates ([#413](https://github.com/maevsi/stack/issues/413)) ([25ef70a](https://github.com/maevsi/stack/commit/25ef70a0d46b065a6e7195d77f1ed305c3da0fda))
+
 ## [24.4.0](https://github.com/maevsi/stack/compare/24.3.2...24.4.0) (2026-12-15)
 
 ### Features
