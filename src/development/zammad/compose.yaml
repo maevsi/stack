@@ -19,7 +19,7 @@ x-zammad-service:
     POSTGRESQL_HOST: postgres
     POSTGRESQL_OPTIONS: ?pool=50
     REDIS_URL: redis://redis:6379
-  image: ghcr.io/zammad/zammad:7.3.1-0033@sha256:4c24b5c70cf205fc235817cab5cc5e19db696f4fc4b980f68636a1589852b1b2
+  image: ghcr.io/zammad/zammad:7.3.1-0042@sha256:3789eb0e9f0237de88ecf03f54958217685b1e9cf23c0af60625ccb493e01582
   secrets:
     - source: elasticsearch-password
       target: /run/environment-variables/ELASTICSEARCH_PASS
