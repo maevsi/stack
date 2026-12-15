@@ -1,3 +1,15 @@
+## [24.3.2](https://github.com/maevsi/stack/compare/24.3.1...24.3.2) (2026-12-15)
+
+### Bug Fixes
+
+* **deps:** update maevsi images ([3950edb](https://github.com/maevsi/stack/commit/3950edb19f56f3ba8af9b61eeb67cbc7aec16bc3))
+
+## [24.3.1](https://github.com/maevsi/stack/compare/24.3.0...24.3.1) (2026-12-15)
+
+### Bug Fixes
+
+* **postgres:** stop backup without waiting for the kill ([#411](https://github.com/maevsi/stack/issues/411)) ([f4dcb95](https://github.com/maevsi/stack/commit/f4dcb9505c731d4f03b59f56096fae5640f3a1b1))
+
 ## [24.3.0](https://github.com/maevsi/stack/compare/24.2.2...24.3.0) (2026-12-14)
 
 ### Features
