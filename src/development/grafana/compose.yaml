@@ -23,6 +23,7 @@ services:
         - traefik.http.routers.grafana-secure.rule=Host(`grafana.${STACK_DOMAIN}`)
         - traefik.http.routers.grafana-secure.tls.options=mintls13@file # dargstack:dev-only
         - traefik.http.services.grafana.loadbalancer.server.port=3000
+        - traefik.swarm.lbswarm=true
     environment:
       GF_DATABASE_HOST: postgres:5432
       GF_DATABASE_PASSWORD__FILE: /run/secrets/postgres-role-service-grafana-password

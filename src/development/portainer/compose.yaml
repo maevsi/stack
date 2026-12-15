@@ -17,6 +17,7 @@ services:
         - traefik.http.routers.portainer-secure.rule=Host(`portainer.${STACK_DOMAIN}`)
         - traefik.http.routers.portainer-secure.tls.options=mintls13@file # dargstack:dev-only
         - traefik.http.services.portainer.loadbalancer.server.port=9000
+        - traefik.swarm.lbswarm=true
       placement:
         constraints:
           - node.role == manager

@@ -11,6 +11,15 @@ services:
       update_config:
         # The scheduler counts the replica being replaced against the per-node limit, so a `start-first` update could never place its new task.
         order: stop-first
+    healthcheck:
+      # Without one, Swarm counts the task as running, and routes to it, before the server listens.
+      # `__typename` needs no database, so a database restart does not fail it.
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5678/graphql', { body: '{\"query\":\"{__typename}\"}', headers: { 'content-type': 'application/json' }, method: 'POST' }).then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 1m
+      start_interval: 2s
     image: ghcr.io/maevsi/postgraphile:3.9.6@sha256:7863d185c44d876918f722710624360ec66082efec9b82a7aa90c5195e94d1a6
     logging:
       driver: json-file

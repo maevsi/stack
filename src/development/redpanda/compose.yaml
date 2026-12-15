@@ -68,6 +68,7 @@ services:
         - traefik.http.routers.redpanda-secure.rule=Host(`redpanda.${STACK_DOMAIN}`)
         - traefik.http.routers.redpanda-secure.tls.options=mintls13@file # dargstack:dev-only
         - traefik.http.services.redpanda.loadbalancer.server.port=8080
+        - traefik.swarm.lbswarm=true
     environment:
       CONFIG_FILEPATH: /srv/app/redpanda-config.yaml
     healthcheck:
