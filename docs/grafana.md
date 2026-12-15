@@ -146,7 +146,8 @@ Add under **Alerting → Alert rules → New alert rule**, in the `Infrastructur
 This catches a node whose automatic updates stopped installing, or whose packages come from a source that they do not cover.
 It needs the update metrics from [`multi-node.md`](multi-node.md#update-metrics).
 
-- **Query (A)**, on the Prometheus datasource: `sum by (instance) (apt_upgrades_pending)`
+- **Query (A)**, on the Prometheus datasource: `sum by (instance) (apt_upgrades_pending) or 0 * max by (instance) (node_reboot_required)`
+  The collector writes no pending upgrade line while nothing is pending, so the second half reports 0 for every node it ran on, and no data then only means that the collector is missing, which the stale package lists rule catches.
 - **Reduce (B)**: last of A
 - **Threshold (C)**: B is above 0, this is the alert condition
 - **Evaluation**: every `5m`, for `2d`, group `Maintenance`, repeat every 1 day
