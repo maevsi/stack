@@ -9,7 +9,7 @@ services:
         order: start-first
     environment:
       SENTRY_TRACES_SAMPLE_RATE: "0.1"
-    image: ghcr.io/maevsi/reccoom:0.26.6@sha256:4a465500e0f07cd28dca9a6c85f2bd847a4b06851f5c2c49339acbf6e89e58ea
+    image: ghcr.io/maevsi/reccoom:0.26.7@sha256:2a9b6891f577ba7dbe7e0b0e015c31e59aeea93d99e73db9ff023d43a8f80b9c
     logging:
       driver: json-file
       options:
@@ -25,7 +25,7 @@ services:
         order: start-first
     environment:
       SENTRY_TRACES_SAMPLE_RATE: "0.1"
-    image: ghcr.io/maevsi/reccoom:0.26.6@sha256:4a465500e0f07cd28dca9a6c85f2bd847a4b06851f5c2c49339acbf6e89e58ea
+    image: ghcr.io/maevsi/reccoom:0.26.7@sha256:2a9b6891f577ba7dbe7e0b0e015c31e59aeea93d99e73db9ff023d43a8f80b9c
     logging:
       driver: json-file
       options:
@@ -37,4 +37,4 @@ services:
         order: start-first
     environment:
       SENTRY_TRACES_SAMPLE_RATE: "0.1"
-    image: ghcr.io/maevsi/reccoom:0.26.6@sha256:4a465500e0f07cd28dca9a6c85f2bd847a4b06851f5c2c49339acbf6e89e58ea
+    image: ghcr.io/maevsi/reccoom:0.26.7@sha256:2a9b6891f577ba7dbe7e0b0e015c31e59aeea93d99e73db9ff023d43a8f80b9c
