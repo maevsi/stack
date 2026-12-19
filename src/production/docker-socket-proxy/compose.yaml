@@ -1,18 +1,18 @@
 networks:
   docker-socket-proxy:
-    # Internal: nothing outside the exporter can reach the proxy.
+    # Internal: nothing but the exporter and the reverse proxy can reach the proxy.
     driver: overlay
     driver_opts:
       com.docker.network.driver.mtu: "1400"
     internal: true
 services:
   docker-socket-proxy:
-    # The allowlisted proxy in front of the manager's docker socket, for the swarm scheduler exporter.
+    # The allowlisted proxy in front of the manager's docker socket, for the swarm scheduler exporter and the reverse proxy.
     cap_drop:
       - ALL
     deploy:
       labels:
-        - dargstack.profiles=analytics
+        - dargstack.profiles=default,analytics,event-streaming,recommendation,upload,zammad
       placement:
         constraints:
           # Only a manager's docker daemon answers the cluster-wide service, node and task calls.

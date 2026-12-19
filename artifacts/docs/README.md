@@ -12,23 +12,23 @@ Services: cadvisor, docker-socket-proxy, grafana, node-exporter, postgres, prome
 
 ### default
 
-Services: adminer, cloudflared, portainer, portainer-agent, postgraphile, postgres, sqitch, traefik, vibetype
+Services: adminer, cloudflared, docker-socket-proxy, portainer, portainer-agent, postgraphile, postgres, sqitch, traefik, vibetype
 
 ### event-streaming
 
-Services: debezium, debezium-postgres-connector, postgres, redpanda, redpanda-cluster-config, redpanda-console, sqitch, traefik
+Services: debezium, debezium-postgres-connector, docker-socket-proxy, postgres, redpanda, redpanda-cluster-config, redpanda-console, sqitch, traefik
 
 ### recommendation
 
-Services: postgres, reccoom, reccoom-consumer, reccoom-migration, sqitch, traefik
+Services: docker-socket-proxy, postgres, reccoom, reccoom-consumer, reccoom-migration, sqitch, traefik
 
 ### upload
 
-Services: minio, traefik, tusd, vibetype
+Services: docker-socket-proxy, minio, traefik, tusd, vibetype
 
 ### zammad
 
-Services: elasticsearch, memcached, postgres, redis, sqitch, traefik, zammad-init, zammad-nginx, zammad-railsserver, zammad-scheduler, zammad-websocket
+Services: docker-socket-proxy, elasticsearch, memcached, postgres, redis, sqitch, traefik, zammad-init, zammad-nginx, zammad-railsserver, zammad-scheduler, zammad-websocket
 
 ## Services
 
@@ -67,7 +67,7 @@ You can check the database connector's setup logs using `portainer`.
 
 ### docker-socket-proxy *(production only)*
 
-The allowlisted proxy in front of the manager's docker socket, for the swarm scheduler exporter.
+The allowlisted proxy in front of the manager's docker socket, for the swarm scheduler exporter and the reverse proxy.
 
 ### elasticsearch
 
