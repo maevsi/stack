@@ -15,7 +15,7 @@ services:
         monitor: 30s
         # The scheduler counts the replica being replaced against the per-node limit, so a `start-first` update could never place its new task.
         order: stop-first
-    image: ghcr.io/maevsi/postgraphile:3.9.7@sha256:a1d49c67577be8ef01f988193d5a9cf5cb81f62efb44985899ae84099a1cf299
+    image: ghcr.io/maevsi/postgraphile:3.9.8@sha256:369be5621fd00b1e84673754f633080c5d7b5bb60fff464795a369b07bc29800
     logging:
       driver: json-file
       options:
