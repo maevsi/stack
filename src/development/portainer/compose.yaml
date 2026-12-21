@@ -28,7 +28,7 @@ services:
       timeout: 5s
       retries: 3
       start_period: 30s
-    image: portainer/portainer-ce:2.45.5-alpine@sha256:99d943f885f46455480dc4b23e865d155b8769357844e0de5cec0360a72899b5
+    image: portainer/portainer-ce:2.45.6-alpine@sha256:d6763f4fe52489f0610ef1dd43c445aa78d797f0fb65ca88a84608e1d78992a4
     secrets:
       - portainer-admin-password
     volumes:
@@ -42,7 +42,7 @@ services:
       placement:
         constraints:
           - node.platform.os == linux
-    image: portainer/agent:2.45.5@sha256:e6415d010372784d42693789b3d5f4931aa7d5edf9fa2fd3490755fedb0325da
+    image: portainer/agent:2.45.6@sha256:ad0da6eb9c15136cbb31b4da6fd4cf0a28e47cdb37e2ed191f2be41af561c30d
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - /var/lib/docker/volumes:/var/lib/docker/volumes

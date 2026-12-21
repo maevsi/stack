@@ -10,7 +10,7 @@
       ]
     }
   ],
-  "extends": ["github>dargmuesli/renovate-config#1.7.0"],
+  "extends": ["github>dargmuesli/renovate-config#1.8.0"],
   "ignorePaths": ["src/production/minio/compose.yaml"],
   "packageRules": [
     {
