@@ -12,6 +12,7 @@ services:
       - --certificatesResolvers.default.acme.email=${TRAEFIK_ACME_EMAIL}
       - --certificatesResolvers.default.acme.storage=/etc/traefik/acme/acme.json
       - --certificatesResolvers.default.acme.dnsChallenge.provider=${TRAEFIK_ACME_PROVIDER}
+      - --providers.swarm.endpoint=tcp://docker-socket-proxy:2375 # the reverse proxy faces the internet, so it reads the Docker API through the allowlisted proxy instead of holding the manager's socket
     deploy:
       labels:
         - (( append ))
@@ -34,6 +35,9 @@ services:
       options:
         max-file: "3"
         max-size: 20m
+    networks:
+      - default
+      - docker-socket-proxy
     secrets:
       - traefik-cf-dns-api-token
       - traefik-cf-zone-api-token
