@@ -39,4 +39,4 @@ services:
       - source: adminer-css-4407513d
         target: /var/www/html/adminer.css
         mode: 0o444
-    image: adminer:6.3.2-standalone@sha256:9e38317aec122ba839744361d2d05d0ada789a2374973c78692473cb7b3785ae
+    image: adminer:6.3.4-standalone@sha256:fddec136d213b480afcd54831b7c52bf7a6eeb95540dc6f7690a5ac381367d4a
