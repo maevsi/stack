@@ -9,7 +9,7 @@ services:
       - --entryPoints.web-secure.http.middlewares=retry@swarm # resends a request that never reached its backend, such as one to a task that has just stopped
       - --ping=true
       - --providers.swarm=true
-      - --providers.swarm.endpoint=unix:///var/run/docker.sock
+      - --providers.swarm.endpoint=unix:///var/run/docker.sock # dargstack:dev-only
       - --providers.swarm.exposedByDefault=false
       - --providers.file.filename=/dynamic.yml # dargstack:dev-only
       - --providers.file.watch=true # dargstack:dev-only
@@ -50,6 +50,6 @@ services:
         published: 443 # dargstack:dev-only
         target: 443 # dargstack:dev-only
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/run/docker.sock:/var/run/docker.sock # dargstack:dev-only
       - ~~/artifacts/certificates/:/etc/traefik/acme/ # dargstack:dev-only
       - ./configurations/dynamic.yml:/dynamic.yml:ro # dargstack:dev-only
