@@ -44,11 +44,11 @@ services:
         target: /run/environment-variables/RECCOOM_POSTGRES_DATABASE
       - source: postgres-role-service-reccoom-username
         target: /run/environment-variables/POSTGRES_USER
-      - source: postgres-user
+      - source: postgres-role-service-reccoom-username
         target: /run/environment-variables/RECCOOM_POSTGRES_USER
       - source: postgres-role-service-reccoom-password
         target: /run/environment-variables/POSTGRES_PASSWORD
-      - source: postgres-password
+      - source: postgres-role-service-reccoom-password
         target: /run/environment-variables/RECCOOM_POSTGRES_PASSWORD
       - source: reccoom-model-api-key
         target: /run/environment-variables/MODEL_API_KEY
@@ -93,11 +93,11 @@ services:
         target: /run/environment-variables/RECCOOM_POSTGRES_DATABASE
       - source: postgres-role-service-reccoom-username
         target: /run/environment-variables/POSTGRES_USER
-      - source: postgres-user
+      - source: postgres-role-service-reccoom-username
         target: /run/environment-variables/RECCOOM_POSTGRES_USER
       - source: postgres-role-service-reccoom-password
         target: /run/environment-variables/POSTGRES_PASSWORD
-      - source: postgres-password
+      - source: postgres-role-service-reccoom-password
         target: /run/environment-variables/RECCOOM_POSTGRES_PASSWORD
       - source: reccoom-service-api-key
         target: /run/environment-variables/SERVICE_API_KEY
@@ -128,9 +128,9 @@ services:
     secrets:
       - source: postgres-db
         target: /run/environment-variables/RECCOOM_POSTGRES_DATABASE
-      - source: postgres-user
+      - source: postgres-role-service-reccoom-username
         target: /run/environment-variables/RECCOOM_POSTGRES_USER
-      - source: postgres-password
+      - source: postgres-role-service-reccoom-password
         target: /run/environment-variables/RECCOOM_POSTGRES_PASSWORD
       - source: reccoom-sentry-dsn
         target: /run/environment-variables/SENTRY_DSN
