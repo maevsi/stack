@@ -123,7 +123,8 @@ psql_vibetype() {
    ```
 
    A database restored in step 3 has no replication slot, as a dump does not carry slots, but it has the publication, which the dump does carry.
-   Debezium recreates both on its next start and, as its `snapshot.mode` is `when_needed`, publishes a fresh snapshot of the captured tables, which `reccoom` processes like any other event change.
+   The new `sqitch` recreates the publication in step 5 and Debezium the slot on its next start.
+   As its `snapshot.mode` is `when_needed`, Debezium then publishes a fresh snapshot of the captured tables, which `reccoom` processes like any other event change.
 
 5. Deploy only the `sqitch` service of the new release, which creates the new schemas, roles and registry:
 

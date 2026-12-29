@@ -4,8 +4,8 @@ set -eu
 CONNECTOR_NAME="postgres-connector"
 DEBEZIUM_URL="http://debezium:8083/connectors"
 POSTGRES_DB=$(cat /run/secrets/postgres-db)
-POSTGRES_PASSWORD=$(cat /run/secrets/postgres-password)
-POSTGRES_USER=$(cat /run/secrets/postgres-user)
+POSTGRES_PASSWORD=$(cat /run/secrets/postgres-role-service-debezium-password)
+POSTGRES_USER=$(cat /run/secrets/postgres-role-service-debezium-username)
 
 # Wait for Debezium to be healthy (REST API ready)
 echo "Waiting for Debezium to be ready..."
@@ -36,6 +36,7 @@ curl --fail --output /dev/null --silent --show-error \
     "heartbeat.interval.ms": "60000",
     "snapshot.mode": "when_needed",
     "plugin.name": "pgoutput",
+    "publication.autocreate.mode": "disabled",
     "table.include.list": "vibetype.event,vibetype.upload,vibetype_private.notification",
     "topic.prefix" : "vibetype"
 }'

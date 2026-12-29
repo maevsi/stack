@@ -21,7 +21,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-for service in gizmosql grafana postgraphile reccoom vibetype zammad; do
+for service in debezium gizmosql grafana postgraphile reccoom vibetype zammad; do
   printf '%s' "rehearse_$service" > "$SECRETS/postgres-role-service-$service-username"
   printf '%s' "rehearse_$service" > "$SECRETS/postgres-role-service-$service-password"
 done
