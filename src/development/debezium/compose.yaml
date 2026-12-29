@@ -1,7 +1,7 @@
 configs:
   debezium-log4j-db7de606:
     file: ./configurations/log4j.properties
-  debezium-connector-entrypoint-f050e98d:
+  debezium-connector-entrypoint-dc7863dd:
     file: ./configurations/entrypoint.sh
 services:
   debezium:
@@ -35,7 +35,7 @@ services:
     # You can check the database connector's setup logs using `portainer`.
     command: /entrypoint.sh
     configs:
-      - source: debezium-connector-entrypoint-f050e98d
+      - source: debezium-connector-entrypoint-dc7863dd
         target: /entrypoint.sh
         mode: 0o444
     deploy:
@@ -49,8 +49,8 @@ services:
     init: true # forwards stop signals, as the waiting `sh` on PID 1 ignores them
     secrets:
       - postgres-db
-      - postgres-password
-      - postgres-user
+      - postgres-role-service-debezium-password
+      - postgres-role-service-debezium-username
 volumes:
   debezium-kafka-configuration:
     # The change data capture's configuration.

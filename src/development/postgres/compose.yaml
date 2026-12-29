@@ -5,6 +5,12 @@ secrets:
   postgres-password:
     # The database's password.
     file: ~~/artifacts/secrets/postgres-password.secret
+  postgres-role-service-debezium-password:
+    # The password of the change data capture's database role.
+    file: ~~/artifacts/secrets/postgres-role-service-debezium-password.secret
+  postgres-role-service-debezium-username:
+    # The username of the change data capture's database role.
+    file: ~~/artifacts/secrets/postgres-role-service-debezium-username.secret
   postgres-role-service-gizmosql-password:
     # The password of the lakehouse query server's database role.
     file: ~~/artifacts/secrets/postgres-role-service-gizmosql-password.secret
@@ -81,6 +87,11 @@ x-dargstack:
     postgres-password:
       special_characters: false
       type: random_string
+    postgres-role-service-debezium-password:
+      special_characters: false
+      type: random_string
+    postgres-role-service-debezium-username:
+      type: wordlist_word
     postgres-role-service-gizmosql-password:
       special_characters: false
       type: random_string
